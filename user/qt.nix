@@ -2,7 +2,6 @@
 {
   home.packages = with pkgs.kdePackages; [
     ark
-    dolphin
     filelight
     okular
   ];

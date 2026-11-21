@@ -19,6 +19,7 @@ in
     nix-output-monitor # Pretty nix command info.
     nix-tree # Nix dependency browser.
     nh # Nix helper.
+    opencode # Skynet.
     pandoc # Document converter.
     pgcli # PG CLI.
     pre-commit # House cleaning.

@@ -5,16 +5,15 @@
   ...
 }:
 let
-  package = pkgs.overskride;
+  package = pkgs.blueman;
 in
 {
   config = {
     desktop.bluetooth = {
-      guiCmd = lib.getExe package;
+      guiCmd = lib.getExe' package "blueman-manager";
       guiTitle = "Bluetooth Manager";
     };
     home.packages = [ package ];
-    # services.blueman-applet.enable = true;
   };
   options.desktop.bluetooth = {
     guiCmd = lib.mkOption {

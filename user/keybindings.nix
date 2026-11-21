@@ -118,8 +118,8 @@ in
   ]
   [
     "${mod} + SHIFT + D"
-    "Dolphin"
-    (execCmd "${pkgs.kdePackages.dolphin}/bin/dolphin")
+    "Nautilus"
+    (execCmd "${pkgs.nautilus}/bin/nautilus")
   ]
   [
     "${mod} + E"

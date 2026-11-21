@@ -22,7 +22,6 @@
         };
         home.packages = with pkgs; [
           cbonsai # Screensaver.
-          codex # Skynet.
           fastfetch # System info fetch.
           feh # Image viewer.
           ffmpeg # Video converter.

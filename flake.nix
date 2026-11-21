@@ -12,6 +12,7 @@
     foyer = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:jerbaroo/foyer";
+      # url = "path:/home/jer/foyer";
     };
     home-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,15 +35,6 @@
     inputs:
     let
       hmConfigs = import ./hm-configs.nix { inherit inputs; };
-      # Import a package set, setting system architecture and unfree predicate.
-      mkPkgs =
-        nixpkgs: allowUnfreePredicate:
-        import nixpkgs {
-          config.allowUnfreePredicate = allowUnfreePredicate;
-          system = "x86_64-linux";
-        };
-      nixosConfigs = import ./nixos-configs.nix { inherit inputs; };
-      pkgs_stable = import inputs.nixpkgs_stable { system = "x86_64-linux"; };
       hyprlandPkgs = import inputs.nixpkgs {
         system = "x86_64-linux";
         overlays = [
@@ -57,6 +49,15 @@
           })
         ];
       };
+      # Import a package set, setting system architecture and unfree predicate.
+      mkPkgs =
+        nixpkgs: allowUnfreePredicate:
+        import nixpkgs {
+          config.allowUnfreePredicate = allowUnfreePredicate;
+          system = "x86_64-linux";
+        };
+      nixosConfigs = import ./nixos-configs.nix { inherit inputs; };
+      pkgs_stable = import inputs.nixpkgs_stable { system = "x86_64-linux"; };
       # Arguments we pass both to NixOS and to Home Manager.
       sharedArgs = allowUnfreePredicate: {
         accent = "yellow";
