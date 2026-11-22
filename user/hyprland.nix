@@ -6,6 +6,29 @@
   ...
 }:
 let
+  keybindings = import ./keybindings.nix {
+    inherit
+      config
+      lib
+      pkgs
+      showKeybindings
+      ;
+  };
+  keybindingsHelp =
+    let
+      width = lib.foldl' (width: row: lib.max width (builtins.stringLength row.keys)) 0 keybindings;
+      format =
+        row:
+        row.keys
+        + lib.concatStrings (lib.replicate (width - builtins.stringLength row.keys + 2) " ")
+        + row.description;
+    in
+    pkgs.writeText "keybindings-help.txt" (
+      "Keybindings\n\n" + lib.concatMapStringsSep "\n" format keybindings + "\n"
+    );
+  showKeybindings = pkgs.writeShellScript "show-keybindings" ''
+    exec ${lib.getExe config.programs.foyer.package} text < ${keybindingsHelp}
+  '';
   monitorListener = pkgs.writeShellScript "hyprland-monitor-listener" ''
     ${pkgs.socat}/bin/socat -U - UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock | while read -r line; do
       case "$line" in
@@ -19,6 +42,7 @@ let
 in
 {
   config = {
+    programs.foyer.keybindings = keybindings;
     assertions = [
       {
         assertion =
@@ -189,48 +213,17 @@ in
           ];
         bind =
           let
-            keybindings = import ./keybindings.nix {
-              inherit
-                config
-                lib
-                pkgs
-                showKeybindings
-                ;
-            };
-            keybindingsHelp =
-              let
-                rows = map (binding: {
-                  description = builtins.elemAt binding 1;
-                  keys = lib.concatStringsSep " " (
-                    lib.filter (part: part != "") (lib.splitString " " (builtins.elemAt binding 0))
-                  );
-                }) keybindings;
-                width = lib.foldl' (width: row: lib.max width (builtins.stringLength row.keys)) 0 rows;
-                format =
-                  row:
-                  row.keys
-                  + lib.concatStrings (lib.replicate (width - builtins.stringLength row.keys + 2) " ")
-                  + row.description;
-              in
-              pkgs.writeText "keybindings-help.txt" (
-                "Keybindings\n\n" + lib.concatMapStringsSep "\n" format rows + "\n"
-              );
             # Overview submaps handle vertical focus; lid suspend also works while locked.
             options = {
               "SUPER + J".submap_universal = false;
               "SUPER + K".submap_universal = false;
               "switch:on:Lid Switch".locked = true;
             };
-            showKeybindings = pkgs.writeShellScript "show-keybindings" ''
-              exec ${lib.getExe config.programs.foyer.package} text < ${keybindingsHelp}
-            '';
           in
           map (
             binding:
             let
-              command = builtins.elemAt binding 2;
-              keys = builtins.elemAt binding 0;
-              name = builtins.elemAt binding 1;
+              inherit (binding) command keys description;
             in
             {
               _args = [
@@ -238,7 +231,7 @@ in
                 (lib.generators.mkLuaInline command)
                 (
                   {
-                    description = name;
+                    inherit description;
                     submap_universal = true;
                   }
                   // (options.${keys} or { })
