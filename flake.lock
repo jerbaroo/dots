@@ -162,11 +162,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795276482,
-        "narHash": "sha256-zQU/OBAawM6FZn0b3t/sayHevBQyAKPAqTd//ugv4NE=",
+        "lastModified": 1795362796,
+        "narHash": "sha256-X3qZ6JwsP3uvjuXcmQtTc3z0JtxGp2XNxxxL6taGRUg=",
         "owner": "jerbaroo",
         "repo": "foyer",
-        "rev": "2d7ae71df388efd1d301c44c5186e4b100efb28d",
+        "rev": "b7a9c8037d5b4385611b47d50850f33eb8087b03",
         "type": "github"
       },
       "original": {

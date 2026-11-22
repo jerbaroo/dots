@@ -27,7 +27,7 @@
             nixGL.packages = inputs.nixgl.packages;
           };
           hyprland = {
-            defaultColumnWidth = 0.333333;
+            defaultColumnWidth = 0.5;
             gap = 8;
           };
           lock.cmd = "swaylock";
