@@ -251,13 +251,20 @@ in
   }
   {
     keys = "${mod} + TAB";
-    description = "Cycle windows";
-    command = dispatch "window.cycle_next" "";
+    description = "Focus previous window";
+    command = ''
+      function()
+        local window = hl.get_last_window()
+        if window then
+          return hl.dispatch(hl.dsp.focus({ window = window }))
+        end
+      end
+    '';
   }
   {
     keys = "${mod} + SHIFT + TAB";
-    description = "Previous group window";
-    command = dispatch "group.prev" "";
+    description = "Cycle windows";
+    command = dispatch "window.cycle_next" "";
   }
 
   ##### Focus #####
