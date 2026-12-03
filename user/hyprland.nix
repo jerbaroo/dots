@@ -152,7 +152,16 @@ in
             "col.inactive_border" =
               "rgb(${pkgs.lib.strings.removePrefix "#" config.desktop.theme.palette.base.hex})";
             gaps_in = config.desktop.hyprland.gap;
-            gaps_out = config.desktop.hyprland.gap * 2;
+            gaps_out =
+              let
+                g = config.desktop.hyprland.gap;
+              in
+              {
+                top = 2 * g;
+                right = g;
+                bottom = 2 * g;
+                left = g;
+              };
             layout = config.desktop.hyprland.layout;
             resize_on_border = true;
           };

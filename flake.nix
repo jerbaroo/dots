@@ -27,7 +27,6 @@
     };
     nixgl.url = "github:nix-community/nixGL";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs_stable.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs_latest.url = "github:NixOS/nixpkgs/nixos-unstable";
     spicetify.url = "github:Gerg-L/spicetify-nix";
   };
@@ -40,13 +39,6 @@
         overlays = [
           inputs.hyprland.overlays.hyprland-packages
           inputs.hyprland.overlays.hyprland-extras
-          (final: prev: {
-            # The pinned Hyprland uses Glaze 7; unstable now provides Glaze 8.
-            glaze-hyprland = pkgs_stable.glaze.override {
-              enableSSL = false;
-              enableInterop = false;
-            };
-          })
         ];
       };
       # Import a package set, setting system architecture and unfree predicate.
@@ -57,7 +49,6 @@
           system = "x86_64-linux";
         };
       nixosConfigs = import ./nixos-configs.nix { inherit inputs; };
-      pkgs_stable = import inputs.nixpkgs_stable { system = "x86_64-linux"; };
       # Arguments we pass both to NixOS and to Home Manager.
       sharedArgs = allowUnfreePredicate: {
         accent = "yellow";
