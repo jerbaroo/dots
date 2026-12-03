@@ -19,6 +19,11 @@ in
     package = hyprlandPackages.hyprland;
   };
   services.desktopManager.gnome.enable = true;
+  # Log in automatically at boot; keep the greeter available after logout.
+  services.greetd.settings.initial_session = {
+    user = username;
+    command = "${config.programs.hyprland.package}/bin/start-hyprland";
+  };
   # Clear old boot text before login so the compositor handoff exposes a clean VT.
   systemd.services.greetd.serviceConfig = {
     TTYPath = "/dev/tty1";
