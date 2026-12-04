@@ -6,11 +6,6 @@
       description = "Command to open a browser";
       type = lib.types.str;
     };
-    cmd2 = lib.mkOption {
-      default = "chromium";
-      description = "Command to open another browser";
-      type = lib.types.str;
-    };
     firefox.theme = lib.mkOption {
       default = "dark";
       description = ''

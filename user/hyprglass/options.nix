@@ -1,3 +1,4 @@
+# High-level interface to Hyprglass.
 { lib, ... }:
 {
   options.desktop.hyprland.blur.liquidGlass = {

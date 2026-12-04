@@ -50,7 +50,7 @@ let
   execCmd = cmd: "hl.dsp.exec_cmd(\"${cmd}\")";
   floatCenter =
     cmd:
-    lib.optionalString config.desktop.hyprland.float.center "[float;center;${floatSize config.desktop.hyprland.float.size.default}] "
+    lib.optionalString config.desktop.windowManagement.float.center "[float;center;${floatSize config.desktop.windowManagement.float.size.default}] "
     + cmd;
   floatSize = fraction: "size (monitor_w*${toString fraction}) (monitor_h*${toString fraction})";
   hl = action: arg: "hl.${action}(${arg})";
@@ -239,7 +239,7 @@ in
     keys = "${mod} + SPACE";
     description = "Fit visible columns or toggle split";
     command =
-      if config.desktop.hyprland.layout == "dwindle" then
+      if config.desktop.windowManagement.layout == "dwindle" then
         dispatch "togglesplit" ""
       else
         dispatch "layout" "\"fit visible\"";

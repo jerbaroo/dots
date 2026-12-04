@@ -46,8 +46,8 @@ in
     assertions = [
       {
         assertion =
-          config.desktop.hyprland.border.gradient.animate != "none"
-          -> builtins.length config.desktop.hyprland.border.gradient.colors >= 2;
+          config.desktop.appearance.border.gradient.animate != "none"
+          -> builtins.length config.desktop.appearance.border.gradient.colors >= 2;
         message = "To animate border gradient at least two colours are needed.";
       }
     ];
@@ -68,22 +68,22 @@ in
                     field = if config.desktop.animation.curves.${curve}.type == "spring" then "spring" else "bezier";
                     seconds =
                       if isBorderAnimation then
-                        config.desktop.hyprland.animationTime.border
+                        config.desktop.appearance.animationTime.border
                       else
-                        config.desktop.hyprland.animationTime.window;
+                        config.desktop.appearance.animationTime.window;
                   in
                   "{ leaf=\"${animationName}\", enabled=true, speed=${toString (seconds * 10)}, ${field}=\"${curve}\"${styleStr} }"
                 ))
               ];
             };
             curveOf = name: config.desktop.animation.${name}.curve;
-            gradient = config.desktop.hyprland.border.gradient;
+            gradient = config.desktop.appearance.border.gradient;
             # Styles of animation.
             drawer = "slidevert";
             pop = "popin 80%"; # Scaling in/out of place.
             slide = "slide"; # Lateral travel.
           in
-          if config.desktop.hyprland.animationTime == null then
+          if config.desktop.appearance.animationTime == null then
             [ ]
           else
             [ (animation "border" true (curveOf "colorShift") null) ]
@@ -131,30 +131,30 @@ in
           decoration = {
             active_opacity = 1;
             blur = {
-              enabled = config.desktop.hyprland.blur.enabled;
+              enabled = config.desktop.appearance.blur.enabled;
               noise = 0.02;
-              passes = config.desktop.hyprland.blur.iterations;
+              passes = config.desktop.appearance.blur.iterations;
               popups = true;
-              size = config.desktop.hyprland.blur.size;
+              size = config.desktop.appearance.blur.size;
             };
             inactive_opacity = 1;
-            rounding = config.desktop.hyprland.rounding;
+            rounding = config.desktop.appearance.rounding;
           };
           dwindle.preserve_split = true;
           general = {
-            border_size = config.desktop.hyprland.border.size;
+            border_size = config.desktop.appearance.border.size;
             "col.active_border" =
               let
-                g = config.desktop.hyprland.border.gradient;
+                g = config.desktop.appearance.border.gradient;
                 rgb = name: "\"rgb(${lib.strings.removePrefix "#" config.desktop.theme.palette.${name}.hex})\"";
               in
               lib.generators.mkLuaInline "{ colors = { ${lib.concatStringsSep ", " (map rgb g.colors)} }, angle = ${toString g.angle} }";
             "col.inactive_border" =
               "rgb(${pkgs.lib.strings.removePrefix "#" config.desktop.theme.palette.base.hex})";
-            gaps_in = config.desktop.hyprland.gap;
+            gaps_in = config.desktop.appearance.gap;
             gaps_out =
               let
-                g = config.desktop.hyprland.gap;
+                g = config.desktop.appearance.gap;
               in
               {
                 top = 2 * g;
@@ -162,7 +162,7 @@ in
                 bottom = 2 * g;
                 left = g;
               };
-            layout = config.desktop.hyprland.layout;
+            layout = config.desktop.windowManagement.layout;
             resize_on_border = true;
           };
           input.kb_options = "caps:swapescape";
@@ -172,7 +172,7 @@ in
           };
           render.cm_auto_hdr = config.desktop.monitor.hdr.auto;
           scrolling = {
-            column_width = config.desktop.hyprland.defaultColumnWidth;
+            column_width = config.desktop.windowManagement.defaultColumnWidth;
             direction = "right";
             focus_fit_method = 1;
             fullscreen_on_one_column = false;
@@ -197,7 +197,7 @@ in
             };
           in
           map execOnStart (config.desktop.startup.allCommands ++ [ "${monitorListener}" ])
-          ++ lib.optionals (config.desktop.hyprland.layout == "scrolling") [
+          ++ lib.optionals (config.desktop.windowManagement.layout == "scrolling") [
             {
               _args = [
                 "window.open"
@@ -251,9 +251,9 @@ in
         # Blur Quickshell components.
         layer_rule = [
           {
-            blur = config.desktop.hyprland.blur.enabled;
+            blur = config.desktop.appearance.blur.enabled;
             # Necessary for how the Quickshell menu bar is built.
-            ignore_alpha = config.desktop.hyprland.blur.threshold;
+            ignore_alpha = config.desktop.appearance.blur.threshold;
             match.namespace = "^(${lib.concatStringsSep "|" (builtins.attrValues config.programs.foyer.layers)})$";
           }
           {
@@ -277,7 +277,7 @@ in
               center = true;
               float = true;
               match.title = "^(${title})$";
-              size = "(monitor_w*${toString config.desktop.hyprland.float.size.default}) (monitor_h*${toString config.desktop.hyprland.float.size.default})";
+              size = "(monitor_w*${toString config.desktop.windowManagement.float.size.default}) (monitor_h*${toString config.desktop.windowManagement.float.size.default})";
             };
             noBorderIfSoleTile = {
               border_size = 0;

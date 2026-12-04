@@ -1,6 +1,5 @@
 {
   accent,
-  colorSchemes,
   config,
   flavor,
   hyprlandPackages,
@@ -14,12 +13,11 @@
 {
   # Set Home Manager options using module parameters.
   desktop = {
-    inherit system;
     hyprland.packages = hyprlandPackages;
     spicetify.packages = spicetify.legacyPackages.${system};
     # Theme options taken as parameters because, either they are shared with
     # NixOS, or they come from "inputs".
-    theme = { inherit accent colorSchemes flavor; };
+    theme = { inherit accent flavor; };
   };
   home = {
     homeDirectory = "/home/${config.desktop.username}";
@@ -31,6 +29,7 @@
     spicetify.homeManagerModules.default
 
     # Define common Home Manager options.
+    ../desktop
     ./options.nix
 
     # Personal Home Manager modules.
@@ -68,7 +67,6 @@
     ./starship.nix
     ./startup.nix
     ./swaync.nix
-    ./terminal.nix
     ./portal.nix
     ./theme
     ./tmux

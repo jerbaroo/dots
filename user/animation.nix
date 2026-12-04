@@ -114,11 +114,6 @@ in
       description = "Opacity falling (fades out; leading half of a content cross-fade).";
       type = animation;
     };
-    growX = lib.mkOption {
-      default = anim "overshoot" 250;
-      description = "An element changing width.";
-      type = animation;
-    };
     growY = lib.mkOption {
       default = anim "overshoot" 280;
       description = "An element changing height (menu-bar panel reveal and resize).";

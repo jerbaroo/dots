@@ -13,9 +13,9 @@ let
   desktop = config.desktop;
   floatCenter =
     cmd:
-    lib.optionalString desktop.hyprland.float.center "[float;center;size (monitor_w*${fraction}) (monitor_h*${fraction})] "
+    lib.optionalString desktop.windowManagement.float.center "[float;center;size (monitor_w*${fraction}) (monitor_h*${fraction})] "
     + cmd;
-  fraction = toString desktop.hyprland.float.size.default;
+  fraction = toString desktop.windowManagement.float.size.default;
 in
 {
   imports = [ foyer.homeManagerModules.default ];
@@ -47,16 +47,16 @@ in
       package = config.gtk.iconTheme.package;
     };
     layout = {
-      borderWidthPx = desktop.hyprland.border.size;
+      borderWidthPx = desktop.appearance.border.size;
       launcherBorderWidthPx = 0;
       notificationBorderWidthPx = 0;
       notificationCenterBorderWidthPx = 0;
-      cornerRadiusPx = desktop.hyprland.rounding;
-      workspaceCornerRadiusPx = desktop.hyprland.rounding;
-      gapPx = 2 * desktop.hyprland.gap;
+      cornerRadiusPx = desktop.appearance.rounding;
+      workspaceCornerRadiusPx = desktop.appearance.rounding;
+      gapPx = 2 * desktop.appearance.gap;
     };
     lockScreen = {
-      borderWidthPx = desktop.hyprland.border.size;
+      borderWidthPx = desktop.appearance.border.size;
       disabledColor = desktop.theme.palette.subtext0.hex;
     };
     palette = {

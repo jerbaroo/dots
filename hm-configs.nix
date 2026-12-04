@@ -17,21 +17,20 @@
       }:
       {
         desktop = {
-          inherit allowUnfreePredicate hostname username;
+          inherit hostname username;
+          appearance = {
+            gap = 0;
+            rounding = 0;
+          };
           browser.homepage = "http://localhost:${toString config.desktop.ghdashboard.port}";
           font.code.size = 14;
           genericLinux = {
             enable = true;
             nixGL.packages = inputs.nixgl.packages;
           };
-          hyprland = {
-            buttonRounding = 8; # TODO fix
-            defaultColumnWidth = 0.5;
-            gap = 0;
-            rounding = 0;
-          };
           lock.cmd = "swaylock";
           neo.colour = "gold";
+          windowManagement.defaultColumnWidth = 0.5;
         };
         home.packages = [ pkgs.overskride ];
       };

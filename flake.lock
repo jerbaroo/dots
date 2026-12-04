@@ -33,22 +33,6 @@
         "type": "github"
       }
     },
-    "color-schemes": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796308320,
-        "narHash": "sha256-rlPbOzWw80zNImkpVtb8xvIgwZnR1YzbBH/yX9oTxO4=",
-        "owner": "mbadolato",
-        "repo": "iTerm2-Color-Schemes",
-        "rev": "f81e4c0aa2729d3efd810a3490d8f40db7be2023",
-        "type": "github"
-      },
-      "original": {
-        "owner": "mbadolato",
-        "repo": "iTerm2-Color-Schemes",
-        "type": "github"
-      }
-    },
     "doomdir": {
       "flake": false,
       "locked": {
@@ -642,7 +626,6 @@
     },
     "root": {
       "inputs": {
-        "color-schemes": "color-schemes",
         "foyer": "foyer",
         "home-manager": "home-manager",
         "hyprland": "hyprland",

@@ -1,10 +1,6 @@
 {
   description = "NixOS";
   inputs = {
-    color-schemes = {
-      flake = false;
-      url = "github:mbadolato/iTerm2-Color-Schemes";
-    };
     foyer = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:jerbaroo/foyer";
@@ -52,7 +48,6 @@
       # Arguments we pass both to NixOS and to Home Manager.
       sharedArgs = allowUnfreePredicate: {
         accent = "yellow";
-        colorSchemes = inputs.color-schemes;
         doomModule = inputs.nix-doom-emacs-unstraightened.homeModule;
         flavor = "gilded";
         foyer = inputs.foyer;

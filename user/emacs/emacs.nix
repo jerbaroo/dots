@@ -9,7 +9,7 @@
 let
   configEl = pkgs.replaceVars ./config.el {
     codeBackgroundOpacity = toString (
-      builtins.floor (config.desktop.font.code.backgroundOpacity * 100)
+      builtins.floor (config.desktop.appearance.backgroundOpacity * 100)
     );
     codeFontName = config.desktop.font.code.name;
     codeFontSize = toString (config.desktop.font.code.size) + ".0";
