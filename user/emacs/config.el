@@ -9,9 +9,10 @@
   doom-font (font-spec :family "@codeFontName@" :size @codeFontSize@)
   doom-theme 'desktop
   ;; doom-variable-pitch-font (font-spec :family "@codeFontName@" :size @codeFontSize@)
-  global-display-fill-column-indicator-mode 1
   which-key-idle-delay 0.0
   )
+
+(global-display-fill-column-indicator-mode 1)
 
 ;; Theme background opacity.
 (add-to-list

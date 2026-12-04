@@ -9,19 +9,18 @@ let
 in
 {
   config = {
-    desktop.bluetooth = {
-      guiCmd = lib.getExe' package "blueman-manager";
-      guiTitle = "Bluetooth Manager";
-    };
     home.packages = [ package ];
+    services.blueman-applet.enable = true;
   };
   options.desktop.bluetooth = {
     guiCmd = lib.mkOption {
+      default = lib.getExe' package "blueman-manager";
       description = "Command to start the bluetooth GUI.";
       readOnly = true;
       type = lib.types.str;
     };
     guiTitle = lib.mkOption {
+      default = "Bluetooth Manager";
       description = "Window title for the bluetooth GUI.";
       readOnly = true;
       type = lib.types.str;

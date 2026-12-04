@@ -4,8 +4,6 @@
     allowUnfreePredicate =
       pkg:
       builtins.elem (inputs.nixpkgs.lib.getName pkg) [
-        "github-copilot-app"
-        "github-copilot-cli"
         "spotify"
       ];
     hostname = "ubuntu";
@@ -14,34 +12,28 @@
     homeConfig =
       {
         config,
-        pkgs_latest,
+        pkgs,
         ...
       }:
       {
         desktop = {
           inherit allowUnfreePredicate hostname username;
           browser.homepage = "http://localhost:${toString config.desktop.ghdashboard.port}";
-          font.code.size = 12;
+          font.code.size = 14;
           genericLinux = {
             enable = true;
             nixGL.packages = inputs.nixgl.packages;
           };
           hyprland = {
+            buttonRounding = 8; # TODO fix
             defaultColumnWidth = 0.5;
-            gap = 8;
+            gap = 0;
+            rounding = 0;
           };
           lock.cmd = "swaylock";
           neo.colour = "gold";
         };
-        home.packages = [
-          (pkgs_latest.github-copilot-app.overrideAttrs (old: {
-            # Foundry loads OpenSSL dynamically, so autoPatchelf cannot infer it.
-            runtimeDependencies = (old.runtimeDependencies or [ ]) ++ [
-              pkgs_latest.openssl_3_5
-            ];
-          }))
-          pkgs_latest.github-copilot-cli
-        ];
+        home.packages = [ pkgs.overskride ];
       };
   }
 ]

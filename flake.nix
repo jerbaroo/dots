@@ -5,10 +5,6 @@
       flake = false;
       url = "github:mbadolato/iTerm2-Color-Schemes";
     };
-    nix-doom-emacs-unstraightened = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "git+https://github.com/marienz/nix-doom-emacs-unstraightened";
-    };
     foyer = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:jerbaroo/foyer";
@@ -24,6 +20,10 @@
       # Build Hyprglass against this version and recheck its compatibility when bumping:
       # https://github.com/hyprnux/hyprglass/blob/main/.hyprland-version
       url = "github:hyprwm/Hyprland?ref=refs/tags/v0.57.2";
+    };
+    nix-doom-emacs-unstraightened = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "git+https://github.com/marienz/nix-doom-emacs-unstraightened";
     };
     nixgl.url = "github:nix-community/nixGL";
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

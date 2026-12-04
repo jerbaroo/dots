@@ -74,7 +74,7 @@ in
     font = {
       code = {
         backgroundOpacity = lib.mkOption {
-          default = 0.6;
+          default = 0.8;
           description = "Background opacity of coding environments.";
           type = floatBetween0And1;
         };
