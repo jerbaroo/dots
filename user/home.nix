@@ -36,42 +36,42 @@
     # Personal Home Manager modules.
     ./agents.nix
     ./animation.nix
-    ./audio.nix
-    ./btop.nix
-    ./bluetooth.nix
-    ./browser.nix
+    ./audio
+    ./btop
+    ./bluetooth
+    ./browser
     ./direnv.nix
     ./emacs/emacs.nix
     ./eza.nix
-    ./fish.nix
-    ./fonts.nix
-    ./genericLinux.nix
-    ./ghostty.nix
-    ./ghdashboard.nix
+    ./fish
+    ./fonts
+    ./genericLinux
+    ./ghostty
+    ./ghdashboard
     ./git.nix
     ./hypridle.nix
     ./hyprland-scroll-overview.nix
-    ./hyprland.nix
-    ./hyprglass.nix
+    ./hyprland
+    ./hyprglass
     ./hyprsunset.nix
-    ./kanata/kanata.nix
-    ./kitty.nix
-    ./lock.nix
+    ./kanata
+    ./kitty
+    ./lock
     ./monitor.nix
-    ./openrgb.nix
-    ./os-cli.nix
+    ./openrgb
+    ./os-cli
     ./neovim.nix
     ./packages.nix
     ./qt.nix
     ./foyer.nix
-    ./spicetify.nix
+    ./spicetify
     ./starship.nix
     ./startup.nix
     ./swaync.nix
     ./terminal.nix
     ./portal.nix
-    ./theme.nix
-    ./tmux.nix
+    ./theme
+    ./tmux
     ./wallpaper.nix
     ./wallpaper-service.nix
     ./wlogout.nix

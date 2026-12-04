@@ -1,3 +1,6 @@
+The local package expression is `package.nix`; `default.nix` is the Home Manager
+module. The pinned archive example below uses the archive's original layout.
+
 ``` nix
 # Import the server, that will serve the dashboard.
 ghdashboard = import "${builtins.fetchTarball {
