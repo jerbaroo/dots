@@ -39,7 +39,7 @@ in
     enable = true;
     settings = {
       appearance = {
-        corner_radius_scale = desktop.appearance.rounding / 12.0;
+        corner_radius_scale = desktop.appearance.shellRounding / 12.0;
         font_family = font.name;
         hide_logo = true;
         palette = {

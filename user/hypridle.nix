@@ -34,12 +34,12 @@ in
         {
           on-resume = "hyprctl dispatch dpms on";
           on-timeout = "hyprctl dispatch dpms off";
-          timeout = config.desktop.lock.timeout + 60;
+          timeout = config.desktop.idle.screenOffTimeout;
         }
         # Sleep.
         {
           on-timeout = "systemctl suspend";
-          timeout = config.desktop.lock.timeout + (60 * 5);
+          timeout = config.desktop.idle.suspendTimeout;
         }
       ];
     };

@@ -34,7 +34,6 @@
 
     # Personal Home Manager modules.
     ./agents.nix
-    ./animation.nix
     ./audio
     ./btop
     ./bluetooth

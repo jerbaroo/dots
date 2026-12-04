@@ -1,0 +1,76 @@
+#+title: Desktop settings TODO
+
+Compare desktop/ with a typical OS settings app. Some settings already exist in
+user/ or system/; expose shared preferences here rather than duplicate their
+implementation. Keep application and WM integrations separate from preferences.
+
+* TODO Displays
+- Resolution, refresh rate, scaling, rotation, and monitor arrangement.
+- Primary display and per-monitor preferences.
+- Night-light scheduling; color temperature and automatic HDR already exist.
+
+* TODO Wallpaper
+- Placement modes: fill, fit, stretch, center, and tile.
+- Per-monitor images and optional slideshow/rotation.
+- Current options cover an image, a setter command, and a blurred copy.
+
+* TODO Keyboard and pointing devices
+- Keyboard layouts, layout switching, repeat delay, and repeat rate.
+- Pointer speed, acceleration, and left-handed mode.
+- Touchpad tap-to-click, natural scrolling, and gestures.
+- Per-device overrides.
+
+* TODO Keyboard shortcuts
+- Shared shortcuts for launching applications, media, and window actions.
+- Backend-independent actions translated by each WM integration.
+
+* TODO Sound
+- Default output/input devices and volume.
+- Microphone mute and alert sounds.
+- Existing audio GUI commands remain application integrations.
+
+* TODO Power and locking
+- Separate battery and AC policies.
+- Lid-close and power-button behavior.
+- Enable/disable automatic locking, display sleep, and suspend independently.
+- Lock-on-resume and configurable lock-warning timing.
+- Lock, screen-off, and suspend timeouts already exist.
+
+* TODO Accessibility
+- Text/UI scaling and high contrast.
+- Reduced motion and disabling animations across all consumers.
+- Screen reader, magnifier, sticky keys, and slow keys.
+
+* TODO Notifications
+- Do-not-disturb and scheduling.
+- Placement, duration, and notification history.
+- Per-application preferences and lock-screen privacy.
+
+* TODO Default applications
+- Browser, terminal, file manager, and media player.
+- File-type and URI-handler associations.
+
+* TODO Session
+- Startup applications and session restoration preferences.
+- Logout/restart confirmation behavior.
+- Separate shared preferences from startup scripts in user/.
+
+* TODO Theme behavior
+- Explicit light/dark mode and automatic switching.
+- Shared icon and cursor preferences, including cursor size.
+- Fonts, palettes, OLED backgrounds, opacity, and rounding already exist.
+
+* TODO Make the API backend-neutral
+- Replace or translate backend layout names such as "dwindle".
+- Define scrolling-column preferences as optional backend capabilities.
+- Clarify portable meanings for blur size, iterations, and alpha threshold.
+- Define fallback behavior for unsupported gradients and animation curves.
+- Describe floating placement as a policy rather than a particular launch helper.
+
+* Scope decisions
+Typical OS settings also include networking, Bluetooth, printers, accounts,
+regional settings, storage, updates, and security. Decide which need desktop-facing
+preferences or UI; system-level configuration can remain in system/.
+
+Expose settings when there is a consumer and a concrete use case, rather than
+adding options solely for completeness.

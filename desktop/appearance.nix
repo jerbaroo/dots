@@ -93,7 +93,19 @@
     };
     rounding = lib.mkOption {
       default = 12;
-      description = "Rounding of borders.";
+      description = "Default corner radius for windows and the desktop shell in pixels.";
+      type = lib.types.ints.unsigned;
+    };
+    shellRounding = lib.mkOption {
+      default = config.desktop.appearance.rounding;
+      defaultText = lib.literalExpression "config.desktop.appearance.rounding";
+      description = "Corner radius for the desktop shell in pixels.";
+      type = lib.types.ints.unsigned;
+    };
+    windowRounding = lib.mkOption {
+      default = config.desktop.appearance.rounding;
+      defaultText = lib.literalExpression "config.desktop.appearance.rounding";
+      description = "Corner radius for windows in pixels.";
       type = lib.types.ints.unsigned;
     };
   };

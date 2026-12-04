@@ -138,7 +138,7 @@ in
               size = config.desktop.appearance.blur.size;
             };
             inactive_opacity = 1;
-            rounding = config.desktop.appearance.rounding;
+            rounding = config.desktop.appearance.windowRounding;
           };
           dwindle.preserve_split = true;
           general = {

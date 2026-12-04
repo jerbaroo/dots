@@ -30,8 +30,7 @@ let
     # overshoot, then settles smoothly — refined, not a wobble. The numbers give
     # a damping ratio of ~0.78 (dampening / (2·sqrt(stiffness·mass))) and a
     # natural period of ~0.44s; raise dampening for less overshoot, stiffness for
-    # a faster snap. Hyprland-only — QML has its own spring type — so keep it off
-    # any curve the menu bar consumes.
+    # a faster snap. Requires a backend that supports spring curves.
     apple = spring "1" "200" "22";
     # Ease-out (OutCubic): moves at once, then decelerates evenly onto the
     # target with no overshoot. The honest default for something settling.
@@ -131,7 +130,7 @@ in
     };
     windowIn = lib.mkOption {
       default = anim "apple" 300;
-      description = "A surface/window materialising (Hyprland windows/layers in).";
+      description = "A surface/window materialising.";
       type = animation;
     };
     windowMove = lib.mkOption {

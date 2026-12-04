@@ -5,11 +5,20 @@
   ...
 }:
 {
-  config.home.packages = [
-    config.desktop.font.code.package
-    config.desktop.font.shell.package
-    config.desktop.font.system.package
-  ];
+  config = {
+    # Required so fontconfig discovers fonts in ~/.nix-profile/share/fonts
+    fonts.fontconfig.enable = true;
+    gtk.font = {
+      name = config.desktop.font.system.name;
+      package = config.desktop.font.system.package;
+      size = config.desktop.font.system.size;
+    };
+    home.packages = [
+      config.desktop.font.code.package
+      config.desktop.font.shell.package
+      config.desktop.font.system.package
+    ];
+  };
   options.desktop = {
     font = {
       code = {

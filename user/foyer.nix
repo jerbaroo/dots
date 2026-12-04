@@ -51,8 +51,7 @@ in
       launcherBorderWidthPx = 0;
       notificationBorderWidthPx = 0;
       notificationCenterBorderWidthPx = 0;
-      cornerRadiusPx = desktop.appearance.rounding;
-      workspaceCornerRadiusPx = desktop.appearance.rounding;
+      cornerRadiusPx = desktop.appearance.shellRounding;
       gapPx = 2 * desktop.appearance.gap;
     };
     lockScreen = {

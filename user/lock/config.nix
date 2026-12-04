@@ -9,6 +9,7 @@ let
   accent = colour config.desktop.theme.accent;
 in
 {
+  config.desktop.lock.cmd = lib.mkDefault "${lib.getExe config.programs.foyer.package} lock";
   config.programs.swaylock = {
     enable = true;
     # Generate the configuration without installing swaylock.

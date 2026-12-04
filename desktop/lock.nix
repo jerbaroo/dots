@@ -1,8 +1,8 @@
-{ config, lib, ... }:
+{ lib, ... }:
 {
   options.desktop.lock = {
     cmd = lib.mkOption {
-      default = "${lib.getExe config.programs.foyer.package} lock";
+      description = "Command to lock the session.";
       type = lib.types.str;
     };
     timeout = lib.mkOption {

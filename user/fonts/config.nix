@@ -1,5 +1,4 @@
 {
-  config,
   lib,
   pkgs,
   ...
@@ -55,13 +54,6 @@ in
     desktop.font.code = {
       name = lib.mkDefault "Iosevka Custom";
       package = lib.mkDefault iosevka-custom;
-    };
-    # Required so fontconfig discovers fonts in ~/.nix-profile/share/fonts
-    fonts.fontconfig.enable = true;
-    gtk.font = {
-      name = config.desktop.font.system.name;
-      package = config.desktop.font.system.package;
-      size = config.desktop.font.system.size;
     };
     home.packages = [
       pkgs.nerd-fonts.symbols-only

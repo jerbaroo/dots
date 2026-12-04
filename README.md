@@ -1,5 +1,10 @@
 ![image](https://github.com/jerbaroo/nixos/assets/6631452/a53036a8-82a4-4287-acfd-e6edaac9eb00)
 
+## Organization
+
+`desktop/` defines and applies shared, window-manager-agnostic desktop preferences,
+while `user/` holds personal choices and application-specific integrations.
+
 ## Install
 
 ### NixOS
