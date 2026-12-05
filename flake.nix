@@ -56,7 +56,7 @@
         };
         pkgs_latest = mkPkgs inputs.nixpkgs_latest allowUnfreePredicate;
         spicetify = inputs.spicetify;
-        stateVersion = "26.05";
+        stateVersion = "26.11";
         system = "x86_64-linux";
       };
     in
