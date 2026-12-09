@@ -73,7 +73,7 @@ in
       extraConfig = ''
         # Project and session commands.
         bind -n M-g run-shell 'cd #{pane_current_path} && ${tmux-git-open}/bin/tmux-git-open'
-        bind -n M-m switch-client -t main
+        bind -n M-m switch-client -t _main
         bind -n M-p run-shell ${tmux-project-open}/bin/tmux-project-open
         bind -n M-P run-shell ${tmux-project-edit}/bin/tmux-project-edit
         bind -n M-s run-shell ${tmux-session-open}/bin/tmux-session-open
@@ -142,6 +142,8 @@ in
         unbind '"'
         bind -n M-\; split-window -h -c "#{pane_current_path}"
         bind -n M-/ split-window -v -c "#{pane_current_path}"
+        bind -n M-: split-window -f -h -p 33 -c "#{pane_current_path}"
+        bind -n M-? split-window -f -v -p 33 -c "#{pane_current_path}"
 
         # Select panes.
         bind -n M-h select-pane -L

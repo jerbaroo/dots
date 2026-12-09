@@ -2,7 +2,6 @@
   config,
   foyer,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -26,7 +25,7 @@ in
       audioSettings = floatCenter desktop.audio.guiCmd;
       bluetoothSettings = floatCenter desktop.bluetooth.guiCmd;
       lockScreen = desktop.lock.cmd;
-      systemMonitor = floatCenter "${lib.getExe pkgs.kitty} ${desktop.btop.attach}";
+      systemMonitor = floatCenter "${lib.getExe config.programs.ghostty.package} -e ${desktop.btop.attach}";
     };
     animation = {
       enter = animation "fadeIn";

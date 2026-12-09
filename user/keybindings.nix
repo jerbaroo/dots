@@ -109,7 +109,7 @@ in
   {
     keys = "${mod} + D";
     description = "Yazi";
-    command = execCmd "kitty ${pkgs.yazi}/bin/yazi";
+    command = execCmd "ghostty -e ${pkgs.yazi}/bin/yazi";
   }
   {
     keys = "${mod} + CTRL + D";
@@ -190,7 +190,7 @@ in
   {
     keys = "${mod} + T";
     description = "System monitor";
-    command = execCmd (floatCenter "kitty ${config.desktop.btop.attach}");
+    command = execCmd (floatCenter "ghostty -e ${config.desktop.btop.attach}");
   }
   {
     keys = "${mod} + W";
@@ -212,18 +212,7 @@ in
   {
     keys = "${mod} + RETURN";
     description = "Terminal";
-    command = execCmd "kitty";
-  }
-  {
-    keys = "${mod} + SHIFT + RETURN";
-    description = "Terminal below active window";
-    command = ''
-      function()
-        local w = hl.get_active_window()
-        _G.kitty_below_height = w and w.size.y or nil
-        hl.exec_cmd("kitty --class kitty-below")
-      end
-    '';
+    command = execCmd "ghostty";
   }
   {
     keys = "${mod} + SLASH";

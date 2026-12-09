@@ -2,128 +2,53 @@
 
 ;; Appearance
 
+;; Load custom theme.
 (add-to-list 'custom-theme-load-path doom-user-dir)
-
-(setq
-  display-line-numbers-type 'relative
-  doom-font (font-spec :family "@codeFontName@" :size @codeFontSize@)
-  doom-theme 'desktop
-  ;; doom-variable-pitch-font (font-spec :family "@codeFontName@" :size @codeFontSize@)
-  which-key-idle-delay 0.0
-  )
-
-(global-display-fill-column-indicator-mode 1)
-
+(setq doom-theme 'desktop)
+(defun my/transparent-terminal-background (&optional frame)
+  (with-selected-frame (or frame (selected-frame))
+    (unless (display-graphic-p)
+      (dolist (face '(default fringe line-number line-number-current-line))
+        (set-face-background face "unspecified-bg")))))
+(add-hook 'doom-load-theme-hook #'my/transparent-terminal-background)
+(add-hook 'after-make-frame-functions #'my/transparent-terminal-background)
 ;; Theme background opacity.
-(add-to-list
-  'default-frame-alist
-  '(alpha-background . @codeBackgroundOpacity@)
-  )
-
-;; Override some faces.
+(add-to-list 'default-frame-alist '(alpha-background . @codeBackgroundOpacity@))
+;; Set font.
+(setq doom-font (font-spec :family "@codeFontName@" :size @codeFontSize@))
+;; Using a different font messes with fill-column-indicator alignment.
+(custom-set-faces! '(font-lock-comment-face :family "@codeFontName@" :size @codeFontSize@ :slant italic))
+;; Line number colour.
 (custom-set-faces!
-  ;; Using a different font messes with fill-column-indicator alignment.
-  '(font-lock-comment-face :family "@codeFontName@" :size @codeFontSize@ :slant italic)
   '(line-number :foreground "@colourLineNumber@")
   '(line-number-current-line :foreground "@colourLineNumberCurrent@")
   )
+;; Relative line numbers.
+(setq display-line-numbers-type 'relative)
+;; Show popup without delay!
+(setq which-key-idle-delay 0.05)
+;; Always show character limit.
+(global-display-fill-column-indicator-mode 1)
+;; Always show tab bar.
+(use-package! persp-mode-tab-bar :after persp-mode :config (persp-mode-tab-bar-mode 1))
+;; Always show current files in project, no need to cache!
+(after! projectile (setq projectile-enable-caching nil))
 
-;; Keep Eldoc type information, but show diagnostics only in popups and lists.
-(add-hook 'flymake-mode-hook
-          (lambda ()
-            (remove-hook 'eldoc-documentation-functions
-                         #'flymake-eldoc-function t)))
+;; Clipboard
 
-(after! flymake
-  ;; Eglot supplies diagnostics; the legacy compiler backend can retain stale state.
-  (with-eval-after-load 'flymake-proc
-    (remove-hook 'flymake-diagnostic-functions #'flymake-proc-legacy-flymake))
-
-  (defvar my/flymake-hidden-projects nil)
-
-  (defun my/flymake-show-project-diagnostics (&rest _)
-    (when-let* ((project (and buffer-file-name flymake-mode (project-current)))
-                ((not (member (project-root project) my/flymake-hidden-projects)))
-                (active-project
-                 (with-current-buffer (window-buffer (selected-window))
-                   (project-current)))
-                ((equal (project-root project) (project-root active-project)))
-                ((flymake--project-diagnostics project)))
-      (save-selected-window
-        (flymake-show-project-diagnostics))))
-  (advice-add 'flymake--handle-report :after
-              #'my/flymake-show-project-diagnostics)
-
-  (defun my/flymake-toggle-project-diagnostics ()
-    (interactive)
-    (let* ((root (project-root (project-current t)))
-           (window (get-buffer-window (flymake--project-diagnostics-buffer root))))
-      (if window
-          (progn
-            (cl-pushnew root my/flymake-hidden-projects :test #'equal)
-            (quit-window nil window))
-        (setq my/flymake-hidden-projects
-              (delete root my/flymake-hidden-projects))
-        (save-selected-window
-          (flymake-show-project-diagnostics)))))
-
-  (map! :leader :desc "Toggle project diagnostics"
-        "c x" #'my/flymake-toggle-project-diagnostics))
-
-(use-package! persp-mode-tab-bar
-  :after persp-mode
-  :config
-  (persp-mode-tab-bar-mode 1))
+;; Copy from terminal Emacs to the system clipboard.
+(use-package! clipetty :demand t :config (global-clipetty-mode 1))
 
 ;; Navigation
 
-(map! "M-h" #'evil-window-left
-      "M-j" #'evil-window-down
-      "M-k" #'evil-window-up
-      "M-l" #'evil-window-right
-      "M-;" #'evil-window-vsplit
-      "M-/" #'evil-window-split)
+(map! "C-h" #'evil-window-left
+      "C-j" #'evil-window-down
+      "C-k" #'evil-window-up
+      "C-l" #'evil-window-right
+      "C-;" #'evil-window-vsplit
+      "C-/" #'evil-window-split)
 
-(defun my/project-kitty ()
-  "Open Kitty below Emacs, attached to the project's tmux session."
-  (interactive)
-  (let* ((default-directory (or (projectile-project-root) default-directory))
-         (session (replace-regexp-in-string
-                   "[.:]" "_" (projectile-project-name))))
-    ;; Share the focused-window height calculation used by Super+Shift+Return.
-    (call-process "hyprctl" nil nil nil "eval"
-                  "local w = hl.get_active_window(); _G.kitty_below_height = w and w.size.y or nil")
-    (start-process "project-kitty" nil
-                   "kitty" "--class" "kitty-below"
-                   "--directory" default-directory
-                   "tmux" "new-session" "-A" "-s" session
-                   "-c" default-directory)))
-
-(map! :leader
-      :desc "Project terminal in Kitty"
-      "o k" #'my/project-kitty)
-
-(after! projectile
-  (setq projectile-enable-caching nil))
-
-;; Haskell
-
-(with-eval-after-load 'eglot
-  ;; A live report supersedes diagnostics cached while the file was unopened.
-  ;; Otherwise cleared errors can linger in Flymake's project diagnostics list.
-  (defun my/eglot-clear-cached-file-diagnostics (&rest _)
-    (when buffer-file-name
-      (setq flymake-list-only-diagnostics
-            (assoc-delete-all buffer-file-name flymake-list-only-diagnostics))))
-  (advice-add 'eglot--flymake-report-2 :before
-              #'my/eglot-clear-cached-file-diagnostics)
-  (add-to-list
-   'eglot-server-programs
-   '((haskell-mode haskell-ts-mode)
-     . ("direnv" "exec" "."
-        "haskell-language-server-wrapper" "--lsp"))))
-
-;; Org-mode
+;; Org
 
 (setq org-directory "~/org/")
 
@@ -133,7 +58,6 @@
    :desc "Open global org file"
    "o g"
    (cmd! (find-file (expand-file-name "global.org" org-directory))))
-
 
 ;; QML
 

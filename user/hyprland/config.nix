@@ -196,30 +196,7 @@ in
               ];
             };
           in
-          map execOnStart (config.desktop.startup.allCommands ++ [ "${monitorListener}" ])
-          ++ lib.optionals (config.desktop.windowManagement.layout == "scrolling") [
-            {
-              _args = [
-                "window.open"
-                (lib.generators.mkLuaInline ''
-                  function(w)
-                    if w.class == "kitty-below" then
-                      local height = _G.kitty_below_height
-                      _G.kitty_below_height = nil
-                      hl.dispatch(hl.dsp.layout("consume_or_expel prev"))
-                      if height then
-                        hl.dispatch(hl.dsp.window.resize({
-                          window = w,
-                          x = w.size.x,
-                          y = math.floor(height * 0.3),
-                        }))
-                      end
-                    end
-                  end
-                '')
-              ];
-            }
-          ];
+          map execOnStart (config.desktop.startup.allCommands ++ [ "${monitorListener}" ]);
         bind =
           let
             # Overview submaps handle vertical focus; lid suspend also works while locked.
@@ -305,10 +282,6 @@ in
               match.title = "^(Select what to share)$";
               float = true;
               center = true;
-            }
-            {
-              match.class = "^kitty-below$";
-              animation = "slide bottom";
             }
           ];
       };
