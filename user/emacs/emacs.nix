@@ -38,6 +38,7 @@ in
 {
   imports = [ doomModule ];
   home.packages = [ pkgs.fd ];
+  home.sessionVariables.EDITOR = "emacs -nw";
   programs.doom-emacs = {
     enable = true;
     doomDir = doomDir;
