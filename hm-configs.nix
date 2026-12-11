@@ -20,7 +20,7 @@
           inherit hostname username;
           appearance = {
             gap = 0;
-            rounding = 0;
+            windowRounding = 0;
           };
           browser.homepage = "http://localhost:${toString config.desktop.ghdashboard.port}";
           font.code.size = 14;

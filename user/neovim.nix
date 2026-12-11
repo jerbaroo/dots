@@ -52,6 +52,14 @@
 
       vim.g.mapleader = ' '
 
+      -- Let the terminal control the editor background, even after a theme change.
+      local function clear_editor_background()
+        vim.cmd('highlight Normal guibg=NONE ctermbg=NONE')
+      end
+
+      vim.api.nvim_create_autocmd('ColorScheme', { callback = clear_editor_background })
+      clear_editor_background()
+
       vim.keymap.set('n', '<leader>bp', ':bprevious<CR>')
       vim.keymap.set('n', '<leader>bn', ':bnext<CR>')
       -- bb pick from open buffers

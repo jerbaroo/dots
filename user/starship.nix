@@ -16,6 +16,7 @@ in
         vimcmd_replace_one_symbol = "[❮](bold purple)";
         vimcmd_visual_symbol = "[❮](bold yellow)";
       };
+      git_commit.only_detached = false;
       gcloud.format = "$symbol";
       gcloud.symbol = "☁️ "; # To avoid extra space after default symbol.
       haskell.format = "[$symbol($version )]($style)";
