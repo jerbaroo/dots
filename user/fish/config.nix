@@ -272,6 +272,10 @@ in
         # Prevent failure notifications persisting.
         set -g __done_notification_urgency_level_failure normal
       '';
+      interactiveShellInit = ''
+        # Remove annoying forgit abbreviation.
+        abbr --erase gi
+      '';
     };
     programs.fzf = {
       colors = {
