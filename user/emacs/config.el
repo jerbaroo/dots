@@ -34,6 +34,28 @@
 ;; Always show current files in project, no need to cache!
 (after! projectile (setq projectile-enable-caching nil))
 
+;; Skip Doom's quit confirmation.
+(setq confirm-kill-emacs nil)
+
+;; Mode line
+
+(defun my/modeline-short-file-name (path)
+  "Keep only the parent directory and file name in the displayed PATH."
+  (substring path (or (string-match-p "[^/]+/[^/]+\\'" path) 0)))
+
+(after! doom-modeline
+  (setq doom-modeline-percent-position nil
+        doom-modeline-vcs-max-length most-positive-fixnum)
+  (advice-add #'doom-modeline-buffer-file-name :filter-return #'my/modeline-short-file-name)
+  (remove-hook 'doom-modeline-mode-hook #'size-indication-mode)
+  (remove-hook 'doom-modeline-mode-hook #'column-number-mode)
+  (size-indication-mode -1)
+  (column-number-mode -1)
+  (line-number-mode -1))
+
+;; Doom's checker segment already displays diagnostic counts.
+(setq lsp-modeline-diagnostics-enable nil)
+
 ;; Clipboard
 
 ;; Copy from terminal Emacs to the system clipboard.
