@@ -45,6 +45,17 @@ let
 
     with_tmux_bg 'Sessions' 'tmux_session_open'
   '';
+  tmux-swap-pane-direction = pkgs.writeShellScript "tmux-swap-pane-direction" ''
+    direction=$1
+    source=$2
+    window=$3
+    tmux select-pane -t "$source" "-$direction"
+    target=$(tmux display-message -p -t "$window" '#{pane_id}')
+    if [ "$source" != "$target" ]; then
+      tmux swap-pane -s "$source" -t "$target"
+      tmux select-pane -t "$source"
+    fi
+  '';
 in
 {
   config = {
@@ -131,6 +142,7 @@ in
         bind -n M-r source-file $HOME/.config/tmux/tmux.conf \; display-message "Sourced $HOME/.config/tmux/tmux.conf"
 
         # Clipboard.
+        set -g allow-passthrough on # Otherwise copy in emacs won't work.
         set -g set-clipboard on
         bind-key -T copy-mode-vi v send-keys -X begin-selection
         bind-key -T copy-mode-vi C-v send-keys -X rectangle-toggle
@@ -145,11 +157,17 @@ in
         bind -n M-: split-window -f -h -p 33 -c "#{pane_current_path}"
         bind -n M-? split-window -f -v -p 33 -c "#{pane_current_path}"
 
-        # Select panes.
-        bind -n M-h select-pane -L
-        bind -n M-j select-pane -D
-        bind -n M-k select-pane -U
-        bind -n M-l select-pane -R
+        # Navigate Emacs windows, falling back to tmux panes at the edge.
+        bind -n M-h if-shell -F '#{m/r:^emacs(client)?$,#{pane_current_command}}' 'send-keys M-h' 'select-pane -L'
+        bind -n M-j if-shell -F '#{m/r:^emacs(client)?$,#{pane_current_command}}' 'send-keys M-j' 'select-pane -D'
+        bind -n M-k if-shell -F '#{m/r:^emacs(client)?$,#{pane_current_command}}' 'send-keys M-k' 'select-pane -U'
+        bind -n M-l if-shell -F '#{m/r:^emacs(client)?$,#{pane_current_command}}' 'send-keys M-l' 'select-pane -R'
+
+        # Swap panes in the chosen direction, including panes running Emacs.
+        bind -n M-H run-shell '${tmux-swap-pane-direction} L #{pane_id} #{window_id}'
+        bind -n M-J run-shell '${tmux-swap-pane-direction} D #{pane_id} #{window_id}'
+        bind -n M-K run-shell '${tmux-swap-pane-direction} U #{pane_id} #{window_id}'
+        bind -n M-L run-shell '${tmux-swap-pane-direction} R #{pane_id} #{window_id}'
 
         # Select windows.
         bind -n M-1 select-window -t 1

@@ -47,6 +47,52 @@
   (setq doom-modeline-percent-position nil
         doom-modeline-vcs-max-length most-positive-fixnum)
   (advice-add #'doom-modeline-buffer-file-name :filter-return #'my/modeline-short-file-name)
+  (defadvice! my/modeline-check-label-a (icon _unicode _text face)
+    :override #'doom-modeline-check-icon
+    (propertize
+     (pcase icon
+       ("nf-md-timer_sand" "Checking")
+       ("nf-md-check_circle_outline" "OK")
+       ("nf-md-alert_circle_outline" (if (eq face 'doom-modeline-urgent) "Errors" "Issues"))
+       ("nf-md-alert_box_outline" (pcase face
+                                    ('doom-modeline-debug "No checker")
+                                    ('doom-modeline-warning "Disabled")
+                                    (_ "Check failed")))
+       ("nf-md-pause_circle_outline" "Paused")
+       ("nf-md-file_question_outline" "Unknown")
+       (_ "Issues"))
+     'face face))
+  (setq doom-modeline-check-icon nil)
+  (defadvice! my/modeline-project-check-a (fn &rest args)
+    :around #'doom-modeline-segment--check
+    (if (and (bound-and-true-p lsp-mode) (lsp-workspaces))
+        (let ((errors 0)
+              (warnings 0)
+              (infos 0))
+          (maphash (lambda (_file diagnostics)
+                     (dolist (diagnostic diagnostics)
+                       (pcase (or (lsp:diagnostic-severity? diagnostic) 1)
+                         (1 (cl-incf errors))
+                         (2 (cl-incf warnings))
+                         (_ (cl-incf infos)))))
+                   (lsp-diagnostics t))
+          (concat
+           (doom-modeline-spc)
+           (propertize
+            (if (= (+ errors warnings infos) 0)
+                "Project OK"
+              (concat "Project "
+                      (string-join
+                       (delq nil
+                             (list (when (> errors 0) (format "%d error%s" errors (if (= errors 1) "" "s")))
+                                   (when (> warnings 0) (format "%d warning%s" warnings (if (= warnings 1) "" "s")))
+                                   (when (> infos 0) (format "%d info" infos))))
+                       ", ")))
+            'face (cond ((> errors 0) 'doom-modeline-urgent)
+                        ((> warnings 0) 'doom-modeline-warning)
+                        (t 'doom-modeline-info)))
+           (doom-modeline-spc)))
+      (apply fn args)))
   (remove-hook 'doom-modeline-mode-hook #'size-indication-mode)
   (remove-hook 'doom-modeline-mode-hook #'column-number-mode)
   (size-indication-mode -1)
@@ -55,6 +101,18 @@
 
 ;; Doom's checker segment already displays diagnostic counts.
 (setq lsp-modeline-diagnostics-enable nil)
+(setq lsp-haskell-plugin-stan-global-on nil)
+
+(after! lsp-ui
+  (setq lsp-ui-doc-enable t
+        lsp-ui-doc-max-height 16
+        lsp-ui-doc-position 'top
+        lsp-ui-doc-show-with-cursor t
+        lsp-ui-doc-side 'right
+        lsp-ui-sideline-diagnostic-max-lines 8))
+
+(after! flycheck
+  (setq-default flycheck-error-list-scope 'project))
 
 ;; Clipboard
 
@@ -63,10 +121,10 @@
 
 ;; Navigation
 
-(map! "C-h" #'evil-window-left
-      "C-j" #'evil-window-down
-      "C-k" #'evil-window-up
-      "C-l" #'evil-window-right
+(map! "M-h" #'+tmux/windmove-left
+      "M-j" #'+tmux/windmove-down
+      "M-k" #'+tmux/windmove-up
+      "M-l" #'+tmux/windmove-right
       "C-;" #'evil-window-vsplit
       "C-/" #'evil-window-split)
 
