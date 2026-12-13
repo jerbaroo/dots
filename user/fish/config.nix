@@ -239,6 +239,7 @@ in
         '';
       };
       shellAbbrs = {
+        e = "emacs -nw";
         dr = "direnv reload";
         g = "git";
         gc = "git checkout";
@@ -262,7 +263,6 @@ in
         "humantime-fish"
         "z"
       ];
-      shellAliases.emacs = "emacs -nw";
       shellInit = ''
         set -g fish_key_bindings fish_vi_key_bindings
         ${lib.concatStringsSep "\n" (
