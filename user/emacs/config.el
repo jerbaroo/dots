@@ -121,10 +121,22 @@
 
 ;; Navigation
 
-(map! "M-h" #'+tmux/windmove-left
-      "M-j" #'+tmux/windmove-down
-      "M-k" #'+tmux/windmove-up
-      "M-l" #'+tmux/windmove-right
+(defun my/windmove-or-tmux (move direction)
+  "Run MOVE, or select the tmux pane in DIRECTION at the edge."
+  (condition-case err
+      (funcall move)
+    (user-error
+     (unless (and (getenv "TMUX" (selected-frame)) (not (display-graphic-p)))
+       (signal (car err) (cdr err)))
+     ;; Avoid shell-command's output buffer, which can trigger a direnv LSP restart.
+     (let ((status (call-process "tmux" nil nil nil "select-pane" direction)))
+       (unless (equal status 0)
+         (user-error "tmux select-pane %s failed: %s" direction status))))))
+
+(map! "M-h" (cmd! (my/windmove-or-tmux #'windmove-left "-L"))
+      "M-j" (cmd! (my/windmove-or-tmux #'windmove-down "-D"))
+      "M-k" (cmd! (my/windmove-or-tmux #'windmove-up "-U"))
+      "M-l" (cmd! (my/windmove-or-tmux #'windmove-right "-R"))
       "C-;" #'evil-window-vsplit
       "C-/" #'evil-window-split)
 
