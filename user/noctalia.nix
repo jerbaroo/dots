@@ -38,24 +38,33 @@ in
         background_opacity = 0.0;
         capsule = true;
         capsule_opacity = 0.85;
+        center = [ ];
         end = [
-          "control-center"
-          "media"
-          "volume"
-          "brightness"
-          "network"
-          "bluetooth"
-          "notifications"
-          "battery"
           "tray"
-          "clipboard"
+          "notifications"
+          "weather"
+          "bluetooth"
+          "network"
+          "battery"
+          "sysmon"
+          "brightness"
+          "volume"
+          "media"
+          "control-center"
+          "clock"
           "session"
         ];
         # Full-width bar.
         margin_ends = 0;
         # Looks weird on full-width bar.
         radius = 0;
+        start = [ "workspaces" ];
         widget_spacing = 10;
+      };
+      brightness.enable_ddcutil = true;
+      control_center = {
+        sidebar = "none";
+        sidebar_section = "none";
       };
       idle.behavior = {
         lock = {
@@ -78,6 +87,8 @@ in
         # When opened without click.
         control_center_position = "top_right";
         open_near_click_control_center = true;
+        open_near_click_session = true;
+        session_position = "top_right";
         transparency_mode = "soft";
       };
       shell.screenshot = {
@@ -91,6 +102,10 @@ in
         source = "custom";
       };
       wallpaper.default.path = config.desktop.wallpaper;
+      widget.brightness.show_when_unavailable = true;
+      widget.control-center.glyph = "home";
+      widget.power_profile.actions.left = "panel-toggle control-center power";
+      widget.sysmon.actions.left = "panel-toggle control-center system";
     };
   };
 }

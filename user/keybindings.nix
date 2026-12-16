@@ -103,8 +103,8 @@ in
   }
   {
     keys = "${mod} + C";
-    description = "Center column";
-    command = dispatch "layout" "\"center\"";
+    description = "Toggle clipboard";
+    command = execCmd "${lib.getExe config.programs.noctalia.package} msg panel-toggle clipboard";
   }
   {
     keys = "${mod} + D";
