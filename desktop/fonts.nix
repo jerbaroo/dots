@@ -55,12 +55,12 @@
       };
       system = {
         name = lib.mkOption {
-          default = "Atkinson Hyperlegible";
+          default = "Inter";
           description = "Name of system font.";
           type = lib.types.str;
         };
         package = lib.mkOption {
-          default = pkgs.atkinson-hyperlegible;
+          default = pkgs.inter;
           description = "Package providing the system font.";
           type = lib.types.package;
         };
