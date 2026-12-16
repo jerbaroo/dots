@@ -47,9 +47,20 @@ let
     name = x;
     src = pkgs.fishPlugins.${x}.src;
   };
+  projectIgnores = pkgs.writeText "project-ignores" ''
+    /.cache/
+    /.config/
+    /.local/
+    .claude/
+  '';
 in
 {
   config = {
+    home.activation.projectIgnores = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      if [ ! -e "${config.home.homeDirectory}/.projects" ] && [ ! -L "${config.home.homeDirectory}/.projects" ]; then
+        run install -m 644 ${projectIgnores} "${config.home.homeDirectory}/.projects"
+      fi
+    '';
     home.packages = with pkgs; [
       grc
       neo
@@ -80,9 +91,14 @@ in
           set wd (pwd)
           echod "in_tmux_popup: pwd: $wd"
           if test -n "$TMUX"
+            set -l popup_env
+            if test -n "$TMUX_PICKER_PANE"
+              set popup_env -e "TMUX_PICKER_SESSION=$TMUX_PICKER_SESSION" \
+                -e "TMUX_PICKER_PANE=$TMUX_PICKER_PANE"
+            end
             # tmux display-popup defaults to the directory of the tmux session
             # base or the client attachment point.
-            tmux display-popup -E -d "$wd" -w '90%' -h '90%' "$argv"
+            tmux display-popup $popup_env -E -d "$wd" -w '90%' -h '90%' "$argv"
           else
             eval "$argv"
           end
@@ -126,71 +142,62 @@ in
         '';
         # Select projects from home directory. Project format: '~/foo'.
         project_select = ''
-          set -l custom_paths
           set -l ignore_paths
           set -l projects_path ~/.projects
+          # Gitignore patterns rooted at the home directory.
           if test -f $projects_path
-            for line in (cat $projects_path | string split '\n' | string trim)
-              if string match -q 'ignore:*' $line
-                set -a ignore_paths -E (echo $line | string replace 'ignore:' "" | string trim)
-              else
-                set -a custom_paths $line
-              end
-            end
+            set ignore_paths --ignore-file $projects_path
           end
-          string replace -r '^' '~/' $custom_paths
           ${pkgs.fd}/bin/fd $ignore_paths '^\.git$' "$HOME" \
-            --unrestricted -t f -t d -x dirname \
+            --base-directory "$HOME" --unrestricted -t f -t d -x dirname \
             | string replace $HOME "~"
         '';
-        tmux_project_open = ''
-          set project_selection \
-            ( project_select \
-            | ${pkgs.fzf}/bin/fzf --reverse --preview 'git_preview {}' \
-            )
-          echod $project_selection
+        tmux_open = ''
+          set -lx TMUX_PICKER_SESSION "$TMUX_PICKER_SESSION"
+          set -lx TMUX_PICKER_PANE "$TMUX_PICKER_PANE"
+          if test -n "$TMUX"; and test -z "$TMUX_PICKER_PANE"
+            set TMUX_PICKER_SESSION (${pkgs.tmux}/bin/tmux display-message -p '#{session_name}')
+            set TMUX_PICKER_PANE (${pkgs.tmux}/bin/tmux display-message -p '#{pane_id}')
+          end
 
-          # If an empty project.
-          if test -n "$project_selection"
+          set -l selection (tmux_picker_entries \
+            | ${pkgs.fzf}/bin/fzf --reverse --delimiter '\t' \
+              --prompt 'Projects / sessions> ' --preview 'tmux_picker_preview {1} {2..}')
+          test -n "$selection"; or return
+          set -l entry (string split -m 1 \t -- "$selection")
 
-            # Expand the path.
-            set project_path (eval echo $project_selection)
-            # If project directory does exist.
-            if test -d "$project_path"
+          if test "$entry[1]" = session
+            tmux_switch_or_attach "=$entry[2]"
+            return
+          end
 
-              set project_name (path basename $project_path)
-              if test -n "$project_name"
-
-                # Create a session for the project if it doesn't exist.
-                if not ${pkgs.tmux}/bin/tmux has-session -t $project_name 2> /dev/null
-                  ${pkgs.tmux}/bin/tmux new-session -d -s "$project_name" -c "$project_path"
-                end
-                tmux_switch_or_attach "$project_name"
-
-              end
+          set -l project_path (string replace -r '^~/' "$HOME/" -- "$entry[2]")
+          test -d "$project_path"; or return
+          set -l project_name (path basename "$project_path" | string replace -a . _ | string replace -a : _)
+          if not ${pkgs.tmux}/bin/tmux has-session -t "=$project_name" 2> /dev/null
+            ${pkgs.tmux}/bin/tmux new-session -d -s "$project_name" -c "$project_path"
+            or return
+          end
+          tmux_switch_or_attach "=$project_name"
+        '';
+        tmux_picker_entries = ''
+          ${pkgs.tmux}/bin/tmux list-sessions -F '#{session_name}' 2> /dev/null \
+            | string replace -r '^' 'session\t'
+          project_select | string replace -r '^' 'project\t'
+        '';
+        tmux_picker_preview = ''
+          if test "$argv[1]" = project
+            git_preview "$argv[2]"
+          else
+            set -l target "=$argv[2]"
+            if test "$argv[2]" = "$TMUX_PICKER_SESSION"
+              set target "$TMUX_PICKER_PANE"
             end
+            ${pkgs.tmux}/bin/tmux capture-pane -e -p -t "$target"
           end
         '';
-        tmux_session_open = ''
-          set current_sess (${pkgs.tmux}/bin/tmux display-message -p '#{session_name}')
-          set current_win (${pkgs.tmux}/bin/tmux display-message -p '#{window_id}')
-
-          # Command to preview a tmux session.
-          set preview_cmd "if test \"$current_sess\" = '{}'; \
-              ${pkgs.tmux}/bin/tmux capture-pane -e -p -t \"$current_win\"; \
-            else; \
-              ${pkgs.tmux}/bin/tmux capture-pane -e -p -t {}; \
-            end;"
-
-          # Select a tmux session with fzf.
-          set target \
-            ( ${pkgs.tmux}/bin/tmux list-sessions -F '#{session_name}' \
-            | ${pkgs.fzf}/bin/fzf --reverse --preview "$preview_cmd {}" \
-            )
-
-          if test -n "$target"
-            tmux_switch_or_attach "$target"
-          end
+        tmux_project_open = ''
+          tmux_open
         '';
         tmux_switch_or_attach = ''
           if test -n "$TMUX"

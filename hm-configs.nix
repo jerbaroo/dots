@@ -30,7 +30,7 @@
           };
           lock.cmd = "swaylock";
           neo.colour = "gold";
-          windowManagement.defaultColumnWidth = 0.5;
+          windowManagement.defaultColumnWidth = 0.8;
         };
         home.packages = [ pkgs.overskride ];
       };

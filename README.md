@@ -2,8 +2,9 @@
 
 ## Organization
 
-`desktop/` defines and applies shared, window-manager-agnostic desktop preferences,
-while `user/` holds personal choices and application-specific integrations.
+- `desktop/`: window-manager-agnostic options and defaults.
+- `user/`: Home-Manager configuration.
+- `system/`: NixOS configuration.
 
 ## Install
 
@@ -27,7 +28,6 @@ while `user/` holds personal choices and application-specific integrations.
     Exec=/home/jeremy-barisch-rooney/.nix-profile/bin/niri-session
     Type=Application
     ```
-- Install NixGL: `nix profile install github:guibou/nixGL --impure`
 
 You can also start Niri with `niri-session` from a TTY.
 
@@ -40,6 +40,5 @@ pre-commit run --all-files
 ### Evaluating
 
 ``` bash
-NIXPKGS_ALLOW_UNFREE=1 nix eval --impure --show-trace --raw \
-  '.#homeConfigurations."user@host".activationPackage.drvPath'
+nix eval --show-trace --raw '.#homeConfigurations."user@host".activationPackage.drvPath'
 ```

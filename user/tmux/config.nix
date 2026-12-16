@@ -38,12 +38,11 @@ let
   tmux-project-open = pkgs.writeScriptBin "tmux-project-open" ''
     #!${pkgs.fish}/bin/fish
 
-    with_tmux_bg 'Projects' 'tmux_project_open'
-  '';
-  tmux-session-open = pkgs.writeScriptBin "tmux-session-open" ''
-    #!${pkgs.fish}/bin/fish
-
-    with_tmux_bg 'Sessions' 'tmux_session_open'
+    if test -n "$TMUX"
+      set -gx TMUX_PICKER_SESSION (${pkgs.tmux}/bin/tmux display-message -p '#{session_name}')
+      set -gx TMUX_PICKER_PANE (${pkgs.tmux}/bin/tmux display-message -p '#{pane_id}')
+    end
+    with_tmux_bg 'Projects / sessions' 'tmux_open'
   '';
   tmux-swap-pane-direction = pkgs.writeShellScript "tmux-swap-pane-direction" ''
     direction=$1
@@ -63,7 +62,6 @@ in
       tmux-git-open
       tmux-project-edit
       tmux-project-open
-      tmux-session-open
     ];
     programs.tmux = {
       aggressiveResize = true;
@@ -87,7 +85,6 @@ in
         bind -n M-m switch-client -t _main
         bind -n M-p run-shell ${tmux-project-open}/bin/tmux-project-open
         bind -n M-P run-shell ${tmux-project-edit}/bin/tmux-project-edit
-        bind -n M-s run-shell ${tmux-session-open}/bin/tmux-session-open
 
         # Theming.
         set -as terminal-features ",*:RGB" # True color.

@@ -38,6 +38,10 @@ in
             draw-border-with-background = false;
           }
           {
+            background-effect.blur = config.desktop.appearance.blur.enabled;
+            match._props.app-id = "^(kitty|com\\.mitchellh\\.ghostty)$";
+          }
+          {
             match._props.title = "^(Select what to share)$";
             open-floating = true;
           }
