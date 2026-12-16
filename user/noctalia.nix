@@ -43,8 +43,8 @@ in
         center = [ ];
         end = [
           "tray"
-          "power_profile"
           "sysmon"
+          "power_profile"
           "bluetooth"
           "network"
           "brightness"
