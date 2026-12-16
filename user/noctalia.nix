@@ -34,25 +34,26 @@ in
     };
     enable = true;
     settings = {
+      accessibility.font_scale = config.desktop.font.system.size / 14.0;
       bar.default = {
         background_opacity = 0.0;
         capsule = true;
         capsule_opacity = 0.85;
+        capsule_padding = 10;
         center = [ ];
         end = [
           "tray"
-          "notifications"
-          "weather"
+          "power_profile"
+          "sysmon"
           "bluetooth"
           "network"
-          "battery"
-          "sysmon"
           "brightness"
           "volume"
           "media"
           "control-center"
-          "clock"
+          "notifications"
           "session"
+          "clock"
         ];
         # Full-width bar.
         margin_ends = 0;
@@ -83,6 +84,7 @@ in
           timeout = config.desktop.idle.suspendTimeout;
         };
       };
+      shell.font_family = config.desktop.font.system.name;
       shell.panel = {
         # When opened without click.
         control_center_position = "top_right";

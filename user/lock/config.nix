@@ -16,8 +16,8 @@ in
     package = null;
     settings = {
       color = colour "crust";
-      font = config.desktop.font.shell.name;
-      font-size = config.desktop.font.shell.size;
+      font = config.desktop.font.system.name;
+      font-size = config.desktop.font.system.size;
       indicator-radius = 90;
       indicator-thickness = 8;
       show-failed-attempts = true;
