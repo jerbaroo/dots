@@ -9,8 +9,8 @@ let
 in
 {
   desktop = {
-    setWallpaperCmd = "${pkgs.awww}/bin/awww img ${wallpaperPath}";
-    wallpaper = toString wallpaperPath;
+    setWallpaperCmd = "${lib.getExe config.programs.noctalia.package} msg wallpaper-set ${lib.escapeShellArg config.desktop.wallpaper}";
+    wallpaper = "${wallpaperPath}";
     wallpaperBlurred = pkgs.runCommand "blur-image" {
       nativeBuildInputs = [ pkgs.imagemagick ];
     } "magick ${wallpaperPath} -blur 20x20 $out";

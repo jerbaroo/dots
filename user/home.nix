@@ -47,7 +47,6 @@
     ./ghostty
     ./ghdashboard
     ./git.nix
-    ./hypridle.nix
     ./hyprland-scroll-overview.nix
     ./hyprland
     ./hyprglass
@@ -55,6 +54,7 @@
     ./kanata
     ./kitty
     ./lock
+    ./luciole.nix
     ./monitor.nix
     ./openrgb
     ./os-cli
@@ -70,7 +70,6 @@
     ./theme
     ./tmux
     ./wallpaper.nix
-    ./wallpaper-service.nix
     ./wlogout.nix
   ];
   programs.home-manager.enable = true;

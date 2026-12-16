@@ -118,8 +118,8 @@ in
   }
   {
     keys = "${mod} + SHIFT + D";
-    description = "Nautilus";
-    command = execCmd "${pkgs.nautilus}/bin/nautilus";
+    description = "Luciole";
+    command = execCmd "${lib.getExe config.programs.luciole.package}";
   }
   {
     keys = "${mod} + E";
@@ -140,7 +140,7 @@ in
   {
     keys = "${mod} + G";
     description = "Screenshot";
-    command = execCmd config.desktop.cli.screenshot;
+    command = execCmd "${lib.getExe config.programs.noctalia.package} msg screenshot-region";
   }
   {
     keys = "${mod} + M";

@@ -1,6 +1,96 @@
-{ noctalia, ... }:
+{
+  config,
+  noctalia,
+  pkgs,
+  ...
+}:
+let
+  palette = config.desktop.theme.palette;
+  color = name: palette.${name}.hex;
+in
 {
   imports = [ noctalia.homeModules.default ];
 
-  programs.noctalia.enable = true;
+  programs.noctalia = {
+    customPalettes.Desktop = {
+      dark = {
+        error = color "red";
+        hover = color "surface1";
+        on_error = color "crust";
+        on_hover = color "text";
+        on_primary = color "crust";
+        on_secondary = color "crust";
+        on_surface = color "text";
+        on_surface_variant = color "subtext0";
+        on_tertiary = color "text";
+        outline_variant = color "overlay0";
+        primary = color config.desktop.theme.accent;
+        secondary = color "peach";
+        surface = color "crust";
+        surface_container = color "surface0";
+        tertiary = color "teal";
+      };
+      version = 2;
+    };
+    enable = true;
+    settings = {
+      bar.default = {
+        background_opacity = 0.0;
+        capsule = true;
+        capsule_opacity = 0.85;
+        end = [
+          "control-center"
+          "media"
+          "volume"
+          "brightness"
+          "network"
+          "bluetooth"
+          "notifications"
+          "battery"
+          "tray"
+          "clipboard"
+          "session"
+        ];
+        # Full-width bar.
+        margin_ends = 0;
+        # Looks weird on full-width bar.
+        radius = 0;
+        widget_spacing = 10;
+      };
+      idle.behavior = {
+        lock = {
+          action = "lock";
+          enabled = true;
+          timeout = config.desktop.lock.timeout;
+        };
+        screen-off = {
+          action = "screen_off";
+          enabled = true;
+          timeout = config.desktop.idle.screenOffTimeout;
+        };
+        suspend = {
+          action = "lock_and_suspend";
+          enabled = true;
+          timeout = config.desktop.idle.suspendTimeout;
+        };
+      };
+      shell.panel = {
+        # When opened without click.
+        control_center_position = "top_right";
+        open_near_click_control_center = true;
+        transparency_mode = "soft";
+      };
+      shell.screenshot = {
+        copy_to_clipboard = false;
+        pipe_command = "${pkgs.swappy}/bin/swappy -f -";
+        pipe_to_command = true;
+        save_to_file = false;
+      };
+      theme = {
+        custom_palette = "Desktop";
+        source = "custom";
+      };
+      wallpaper.default.path = config.desktop.wallpaper;
+    };
+  };
 }

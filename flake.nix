@@ -12,6 +12,10 @@
       # https://github.com/hyprnux/hyprglass/blob/main/.hyprland-version
       url = "github:hyprwm/Hyprland?ref=refs/tags/v0.57.2";
     };
+    luciole = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/luciole";
+    };
     nix-doom-emacs-unstraightened = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "git+https://github.com/marienz/nix-doom-emacs-unstraightened";
@@ -52,6 +56,7 @@
         hyprlandPackages = {
           inherit (hyprlandPkgs) hyprland xdg-desktop-portal-hyprland;
         };
+        luciole = inputs.luciole;
         noctalia = inputs.noctalia;
         pkgs_latest = mkPkgs inputs.nixpkgs_latest allowUnfreePredicate;
         spicetify = inputs.spicetify;

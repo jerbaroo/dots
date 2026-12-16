@@ -14,10 +14,6 @@ let
       name = "kanata";
     }
     {
-      cmd = config.desktop.setWallpaperCmd;
-      name = "wallpaper";
-    }
-    {
       cmd = config.desktop.btop.startDetached;
       name = "btop";
     }
