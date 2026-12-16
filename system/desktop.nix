@@ -1,6 +1,5 @@
 {
   config,
-  hyprlandPackages,
   username,
   ...
 }:
@@ -14,15 +13,12 @@ let
 in
 {
   fonts.packages = [ font.package ];
-  programs.hyprland = {
-    enable = true;
-    package = hyprlandPackages.hyprland;
-  };
+  programs.niri.enable = true;
   services.desktopManager.gnome.enable = true;
   # Log in automatically at boot; keep the greeter available after logout.
   services.greetd.settings.initial_session = {
     user = username;
-    command = "${config.programs.hyprland.package}/bin/start-hyprland";
+    command = "${config.programs.niri.package}/bin/niri-session";
   };
   # Clear old boot text before login so the compositor handoff exposes a clean VT.
   systemd.services.greetd.serviceConfig = {
@@ -73,7 +69,7 @@ in
       cursor.size = cursor.size;
       # Avoid automatic fractional scaling on the native 5120x2160 display.
       output.scales = "DP-1:1";
-      session.default = "Hyprland";
+      session.default = "niri";
       user.default = username;
     };
   };

@@ -2,7 +2,6 @@
   accent,
   config,
   flavor,
-  hyprlandPackages,
   lib,
   pkgs,
   spicetify,
@@ -13,7 +12,6 @@
 {
   # Set Home Manager options using module parameters.
   desktop = {
-    hyprland.packages = hyprlandPackages;
     spicetify.packages = spicetify.legacyPackages.${system};
     # Theme options taken as parameters because, either they are shared with
     # NixOS, or they come from "inputs".
@@ -47,18 +45,14 @@
     ./ghostty
     ./ghdashboard
     ./git.nix
-    ./hyprland-scroll-overview.nix
-    ./hyprland
-    ./hyprglass
-    ./hyprsunset.nix
     ./kanata
     ./kitty
     ./lock
     ./luciole.nix
-    ./monitor.nix
     ./openrgb
     ./os-cli
     ./neovim.nix
+    ./niri.nix
     ./packages.nix
     ./qt.nix
     ./noctalia.nix
@@ -77,7 +71,6 @@
     panscan=0
     script-opts-append=dynamic_crop-mode=4
     target-colorspace-hint=auto
-    # Let Hyprland's auto HDR detect HDR content with mpv 0.41 and later.
     target-colorspace-hint-mode=source
     vo=gpu-next
   '';

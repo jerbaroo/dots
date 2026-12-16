@@ -5,13 +5,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager/master";
     };
-    hyprland = {
-      # Important to follow nixpkgs to ensure graphics match.
-      inputs.nixpkgs.follows = "nixpkgs";
-      # Build Hyprglass against this version and recheck its compatibility when bumping:
-      # https://github.com/hyprnux/hyprglass/blob/main/.hyprland-version
-      url = "github:hyprwm/Hyprland?ref=refs/tags/v0.57.2";
-    };
     luciole = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:noctalia-dev/luciole";
@@ -33,13 +26,6 @@
     inputs:
     let
       hmConfigs = import ./hm-configs.nix { inherit inputs; };
-      hyprlandPkgs = import inputs.nixpkgs {
-        system = "x86_64-linux";
-        overlays = [
-          inputs.hyprland.overlays.hyprland-packages
-          inputs.hyprland.overlays.hyprland-extras
-        ];
-      };
       # Import a package set, setting system architecture and unfree predicate.
       mkPkgs =
         nixpkgs: allowUnfreePredicate:
@@ -53,9 +39,6 @@
         accent = "yellow";
         doomModule = inputs.nix-doom-emacs-unstraightened.homeModule;
         flavor = "gilded";
-        hyprlandPackages = {
-          inherit (hyprlandPkgs) hyprland xdg-desktop-portal-hyprland;
-        };
         luciole = inputs.luciole;
         noctalia = inputs.noctalia;
         pkgs_latest = mkPkgs inputs.nixpkgs_latest allowUnfreePredicate;
@@ -80,7 +63,6 @@
               inherit (sharedArgs nixosConfig.allowUnfreePredicate)
                 accent
                 flavor
-                hyprlandPackages
                 stateVersion
                 ;
             }

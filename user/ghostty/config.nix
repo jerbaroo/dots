@@ -43,6 +43,7 @@ in
       scrollback-limit = 1000000000;
       selection-background = palette.surface2.hex;
       selection-foreground = palette.base.hex;
+      window-decoration = "none";
     };
   };
   config.xdg.configFile."ghostty/shaders/lantern-cursor-linux.glsl".source = pkgs.fetchurl {

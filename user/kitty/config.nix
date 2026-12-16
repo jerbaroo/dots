@@ -59,7 +59,7 @@ in
       confirm_os_window_close = 0;
       enable_audio_bell = false;
       hide_window_decorations = false;
-      # Let Hyprland size new windows, avoid restoring a cached maximized state.
+      # Let the compositor size new windows, avoid restoring a cached maximized state.
       remember_window_size = false;
       shell = config.desktop.tmux.start.command;
       update_check_interval = 0;

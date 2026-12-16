@@ -10,9 +10,9 @@ AUDIO_GUI_CMD = os.environ.get("OS_AUDIO_GUI_CMD", "pavucontrol")
 BLUETOOTH_GUI_CMD = os.environ.get("OS_BLUETOOTH_GUI_CMD", "blueman-manager")
 GRIM = os.environ.get("OS_GRIM_PATH", "grim")
 HOSTNAME = os.environ["OS_HOSTNAME"]
-HYPRCTL = os.environ.get("OS_HYPRCTL_PATH", "hyprctl")
 KANATA_CMD = os.environ.get("OS_KANATA_CMD")
 NH = os.environ.get("OS_NH_PATH", "nh")
+NIRI = os.environ.get("OS_NIRI_PATH", "niri")
 SLURP = os.environ.get("OS_SLURP_PATH", "slurp")
 SWAPPY = os.environ.get("OS_SWAPPY_PATH", "swappy")
 USERNAME = os.environ["OS_USERNAME"]
@@ -23,10 +23,10 @@ flake_attribute = f"{USERNAME}@{HOSTNAME}"
 
 
 def monitor_current() -> Optional[tuple[int, str]]:
-    output = subprocess.check_output(f"{HYPRCTL} -j monitors", shell=True, text=True)
-    for monitor in json.loads(output):
-        if monitor["focused"]:
-            return monitor["id"], monitor["name"]
+    output = subprocess.check_output([NIRI, "msg", "--json", "outputs"], text=True)
+    for name, monitor in json.loads(output).items():
+        if monitor["is_focused"]:
+            return monitor["id"], name
 
 
 ##### ROOT #####################################################################
@@ -68,7 +68,7 @@ def kanata():
 def info():
     """Print debugging information."""
     click.echo(f"GRIM path: {GRIM}")
-    click.echo(f"HYPRCTL path: {HYPRCTL}")
+    click.echo(f"NIRI path: {NIRI}")
     click.echo(f"SLURP path: {SLURP}")
     click.echo(f"SWAPPY path: {SWAPPY}")
 

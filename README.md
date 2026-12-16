@@ -19,19 +19,17 @@ while `user/` holds personal choices and application-specific integrations.
 - Install home-manager.
 - Install this home-manager config:
   - `git clone https://github.com/jerbaroo/dots && cd dots`
-  - `home-manager --flake .#jer@nixos switch`
-- Add hyprland desktop entry: `/usr/share/wayland-sessions/hyprland.desktop`
-    ``` yaml
+  - `home-manager switch --flake .#jeremy-barisch-rooney@ubuntu`
+- Add a Niri desktop entry: `/usr/share/wayland-sessions/niri.desktop`
+    ``` ini
     [Desktop Entry]
-    Name=Hyprland
-    Comment=An intelligent dynamic tiling Wayland compositor
-    Exec=/home/jer/.nix-profile/bin/start-hyprland
+    Name=Niri
+    Exec=/home/jeremy-barisch-rooney/.nix-profile/bin/niri-session
     Type=Application
     ```
 - Install NixGL: `nix profile install github:guibou/nixGL --impure`
 
-You may need to run `start-hyprland [--no-nixgl]` from a TTY once, or try
-a different display manager, or just start hyprland from the TTY.
+You can also start Niri with `niri-session` from a TTY.
 
 ## Pre-commit
 ``` bash
