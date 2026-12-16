@@ -33,6 +33,9 @@ in
       version = 2;
     };
     enable = true;
+    package = noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ./patches/noctalia-control-center-reanchor.patch ];
+    });
     settings = {
       accessibility.font_scale = config.desktop.font.system.size / 14.0;
       bar.default = {
@@ -86,7 +89,6 @@ in
       };
       shell.font_family = config.desktop.font.system.name;
       shell.panel = {
-        # When opened without click.
         control_center_position = "top_right";
         open_near_click_control_center = true;
         open_near_click_session = true;
@@ -104,10 +106,18 @@ in
         source = "custom";
       };
       wallpaper.default.path = config.desktop.wallpaper;
+      widget.bluetooth.actions.left = "panel-toggle control-center bluetooth";
+      widget.brightness.actions.left = "panel-toggle control-center monitor";
       widget.brightness.show_when_unavailable = true;
+      widget.clock.actions.left = "panel-toggle control-center calendar";
+      widget.control-center.actions.left = "panel-toggle control-center home";
       widget.control-center.glyph = "home";
+      widget.media.actions.left = "panel-toggle control-center media";
+      widget.network.actions.left = "panel-toggle control-center network";
+      widget.notifications.actions.left = "panel-toggle control-center notifications";
       widget.power_profile.actions.left = "panel-toggle control-center power";
       widget.sysmon.actions.left = "panel-toggle control-center system";
+      widget.volume.actions.left = "panel-toggle control-center audio";
     };
   };
 }

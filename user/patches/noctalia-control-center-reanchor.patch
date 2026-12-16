@@ -1,0 +1,78 @@
+--- a/src/shell/panel/panel_manager.cpp
++++ b/src/shell/panel/panel_manager.cpp
+@@ -1330,6 +1330,46 @@
+     if (ok) {
+       m_output = request.output;
+       m_wlSurface = m_surface->wlSurface();
++      // Keep horizontal control-center tab switches on the existing surface.
++      // Other placements and changes in panel size still use the normal open path.
++      if (panelId == "control-center" && !barIsVertical) {
++        const auto minX = std::max(barLeft + totalStartInset, m_panelInsetX);
++        const auto maxX = std::max(minX, barRight - static_cast<std::int32_t>(panelWidth) - totalEndInset);
++        m_reanchorControlCenter =
++            [this, minX, maxX, visualX, panelWidth, panelHeight, attachedMarginTop, attachedMarginRight,
++             attachedMarginBottom, attachedMarginLeft](const PanelOpenRequest& next) mutable {
++              if (next.output != m_output || next.sourceBarName != m_sourceBarName || m_layerSurface == nullptr
++                  || !m_attachedPanelGeometry || m_activePanel == nullptr) {
++                return false;
++              }
++              m_activePanel->setPendingOpenContext(next.context);
++              if (static_cast<std::uint32_t>(m_activePanel->preferredWidth()) != panelWidth
++                  || static_cast<std::uint32_t>(m_activePanel->preferredHeight()) != panelHeight) {
++                return false;
++              }
++              const auto x = std::clamp(
++                  static_cast<std::int32_t>(std::lround(next.anchorX - static_cast<float>(panelWidth) * 0.5F)),
++                  minX, maxX
++              );
++              const auto delta = x - visualX;
++              visualX = x;
++              attachedMarginLeft += delta;
++              m_attachedPanelGeometry->x += static_cast<float>(delta);
++              if (m_contentFit.attachedSlotGeometry) {
++                m_contentFit.attachedSlotGeometry->x += static_cast<float>(delta);
++              }
++              if (m_panelOutputInputRect) {
++                m_panelOutputInputRect->x += delta;
++                m_clickShield.setPanelInputRect(m_output, *m_panelOutputInputRect);
++              }
++              m_layerSurface->setMargins(
++                  attachedMarginTop, attachedMarginRight, attachedMarginBottom, attachedMarginLeft
++              );
++              publishAttachedPanelGeometry(m_attachedRevealProgress);
++              m_surface->requestRedraw();
++              return true;
++            };
++      }
+       m_surface->setInputRegion(
+           {InputRect{m_panelInsetX, m_panelInsetY, static_cast<int>(panelWidth), static_cast<int>(panelHeight)}}
+       );
+@@ -1721,4 +1761,5 @@
+ void PanelManager::destroyPanel() {
++  m_reanchorControlCenter = {};
+   wl_output* const attachedOutput = m_attachedToBar ? m_output : nullptr;
+   const std::string attachedBarName = m_sourceBarName;
+   m_captureCloseTimer.stop();
+@@ -1819,9 +1860,9 @@
+         closePanel();
+         return;
+       }
+-      // Panels placed near the clicked widget must fully reopen so geometry
+-      // and bar decoration track the new anchor.
+-      if (request.hasAnchorPosition && openNearClickEnabled(m_activePanel, panelId, m_config)) {
++      // Reuse the control-center surface when its anchor can be updated in place.
++      if (request.hasAnchorPosition && openNearClickEnabled(m_activePanel, panelId, m_config)
++          && (!m_reanchorControlCenter || !m_reanchorControlCenter(request))) {
+         openPanel(panelId, request);
+         return;
+       }
+--- a/src/shell/panel/panel_manager.h
++++ b/src/shell/panel/panel_manager.h
+@@ -317,6 +317,7 @@
+   std::function<void()> m_afterCaptureClose;
+   std::string m_attachedBarPosition; // "top" / "bottom" / "left" / "right" while attached, empty otherwise
+   std::string m_sourceBarName;       // name of the bar that opened the current panel
++  std::function<bool(const PanelOpenRequest&)> m_reanchorControlCenter;
+   std::optional<AttachedPanelGeometry> m_attachedPanelGeometry;
+   bool m_pointerInside = false;
+   bool m_inTransition = false;
