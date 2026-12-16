@@ -27,7 +27,7 @@ let
       "Keybindings\n\n" + lib.concatMapStringsSep "\n" format keybindings + "\n"
     );
   showKeybindings = pkgs.writeShellScript "show-keybindings" ''
-    exec ${lib.getExe config.programs.foyer.package} text < ${keybindingsHelp}
+    exec ${lib.getExe config.programs.ghostty.package} -e ${lib.getExe pkgs.less} ${keybindingsHelp}
   '';
   monitorListener = pkgs.writeShellScript "hyprland-monitor-listener" ''
     ${pkgs.socat}/bin/socat -U - UNIX-CONNECT:$XDG_RUNTIME_DIR/hypr/$HYPRLAND_INSTANCE_SIGNATURE/.socket2.sock | while read -r line; do
@@ -42,7 +42,6 @@ let
 in
 {
   config = {
-    programs.foyer.keybindings = keybindings;
     assertions = [
       {
         assertion =
@@ -196,7 +195,13 @@ in
               ];
             };
           in
-          map execOnStart (config.desktop.startup.allCommands ++ [ "${monitorListener}" ]);
+          map execOnStart (
+            config.desktop.startup.allCommands
+            ++ [
+              "${monitorListener}"
+              "${lib.getExe config.programs.noctalia.package}"
+            ]
+          );
         bind =
           let
             # Overview submaps handle vertical focus; lid suspend also works while locked.
@@ -225,29 +230,6 @@ in
               ];
             }
           ) keybindings;
-        # Blur Quickshell components.
-        layer_rule = [
-          {
-            blur = config.desktop.appearance.blur.enabled;
-            # Necessary for how the Quickshell menu bar is built.
-            ignore_alpha = config.desktop.appearance.blur.threshold;
-            match.namespace = "^(${lib.concatStringsSep "|" (builtins.attrValues config.programs.foyer.layers)})$";
-          }
-          {
-            # Fade the transient popups in/out in place.
-            animation = "fade";
-            match.namespace = "^(${
-              lib.concatStringsSep "|" (
-                with config.programs.foyer.layers;
-                [
-                  launcher
-                  notifications
-                  osd
-                ]
-              )
-            })$";
-          }
-        ];
         window_rule =
           let
             floatRule = title: {

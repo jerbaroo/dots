@@ -139,26 +139,6 @@
         "type": "github"
       }
     },
-    "foyer": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796473789,
-        "narHash": "sha256-DutGfFNiA2vLgHCFCPA1lZ2ueVktFyiqe4oYZhdyr4I=",
-        "owner": "jerbaroo",
-        "repo": "foyer",
-        "rev": "a312886f8572bf4d62dec58918c9b42d9e475ca2",
-        "type": "github"
-      },
-      "original": {
-        "owner": "jerbaroo",
-        "repo": "foyer",
-        "type": "github"
-      }
-    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -602,6 +582,26 @@
         "type": "github"
       }
     },
+    "noctalia": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797438021,
+        "narHash": "sha256-jPON7dJtbS7ojOos8ajZPUFnAB9nDaio79cXK3U8avo=",
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "rev": "97360a3adad6ce85fc4e38f2b98ab8a6ed9002a3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "noctalia",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -626,13 +626,13 @@
     },
     "root": {
       "inputs": {
-        "foyer": "foyer",
         "home-manager": "home-manager",
         "hyprland": "hyprland",
         "nix-doom-emacs-unstraightened": "nix-doom-emacs-unstraightened",
         "nixgl": "nixgl",
         "nixpkgs": "nixpkgs_2",
         "nixpkgs_latest": "nixpkgs_latest",
+        "noctalia": "noctalia",
         "spicetify": "spicetify"
       }
     },

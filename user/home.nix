@@ -61,7 +61,7 @@
     ./neovim.nix
     ./packages.nix
     ./qt.nix
-    ./foyer.nix
+    ./noctalia.nix
     ./spicetify
     ./starship.nix
     ./startup.nix

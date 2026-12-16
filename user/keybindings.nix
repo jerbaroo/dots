@@ -99,7 +99,7 @@ in
   {
     keys = "${mod} + SHIFT + B";
     description = "Toggle bar";
-    command = execCmd "${lib.getExe config.programs.foyer.package} bar toggle";
+    command = execCmd "${lib.getExe config.programs.noctalia.package} msg bar-toggle";
   }
   {
     keys = "${mod} + C";
@@ -150,7 +150,7 @@ in
   {
     keys = "${mod} + N";
     description = "Toggle notifications";
-    command = execCmd "${lib.getExe config.programs.foyer.package} notifications toggle";
+    command = execCmd "${lib.getExe config.programs.noctalia.package} msg panel-toggle control-center notifications";
   }
   {
     keys = "${mod} + O";
@@ -185,7 +185,7 @@ in
   {
     keys = "${mod} + S";
     description = "Settings";
-    command = execCmd "${lib.getExe config.programs.foyer.package} settings";
+    command = execCmd "${lib.getExe config.programs.noctalia.package} msg settings-toggle";
   }
   {
     keys = "${mod} + T";
@@ -217,7 +217,7 @@ in
   {
     keys = "${mod} + SLASH";
     description = "Toggle launcher";
-    command = execCmd "${lib.getExe config.programs.foyer.package} launcher toggle";
+    command = execCmd "${lib.getExe config.programs.noctalia.package} msg panel-toggle launcher";
   }
   {
     keys = "${mod} + SHIFT + SLASH";

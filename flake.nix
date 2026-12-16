@@ -1,11 +1,6 @@
 {
   description = "NixOS";
   inputs = {
-    foyer = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:jerbaroo/foyer";
-      # url = "path:/home/jer/foyer";
-    };
     home-manager = {
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/home-manager/master";
@@ -22,6 +17,10 @@
       url = "git+https://github.com/marienz/nix-doom-emacs-unstraightened";
     };
     nixgl.url = "github:nix-community/nixGL";
+    noctalia = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:noctalia-dev/noctalia";
+    };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs_latest.url = "github:NixOS/nixpkgs/nixos-unstable";
     spicetify.url = "github:Gerg-L/spicetify-nix";
@@ -50,10 +49,10 @@
         accent = "yellow";
         doomModule = inputs.nix-doom-emacs-unstraightened.homeModule;
         flavor = "gilded";
-        foyer = inputs.foyer;
         hyprlandPackages = {
           inherit (hyprlandPkgs) hyprland xdg-desktop-portal-hyprland;
         };
+        noctalia = inputs.noctalia;
         pkgs_latest = mkPkgs inputs.nixpkgs_latest allowUnfreePredicate;
         spicetify = inputs.spicetify;
         stateVersion = "26.11";
