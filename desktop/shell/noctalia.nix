@@ -9,6 +9,7 @@
 let
   palette = config.desktop.theme.palette;
   color = name: palette.${name}.hex;
+  shellScale = config.desktop.font.system.size / 14.0;
 in
 {
   imports = [ noctalia.homeModules.default ];
@@ -60,7 +61,8 @@ in
         patches = (old.patches or [ ]) ++ [ ../noctalia/patch/noctalia-control-center-reanchor.patch ];
       });
       settings = {
-        accessibility.font_scale = config.desktop.font.system.size / 14.0;
+        accessibility.font_scale = shellScale;
+        accessibility.ui_scale = shellScale;
         bar.default = {
           background_opacity = 0.0;
           capsule = true;
@@ -87,6 +89,7 @@ in
           radius = 0;
           # Fixes issue with bar overlapping windows.
           shadow = false;
+          scale = shellScale;
           start = [ "workspaces" ];
           widget_spacing = config.desktop.appearance.shellSpacing;
         };
@@ -112,6 +115,7 @@ in
             timeout = config.desktop.idle.suspendTimeout;
           };
         };
+        shell.corner_radius_scale = config.desktop.appearance.shellRounding / 12.0;
         shell.font_family = config.desktop.font.system.name;
         shell.panel = {
           control_center_position = "top_right";
