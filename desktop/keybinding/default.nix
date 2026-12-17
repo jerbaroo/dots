@@ -65,6 +65,14 @@ let
       action = "browser";
     }
     {
+      key = "Mod+D";
+      action = "terminal-file-manager";
+    }
+    {
+      key = "Mod+Shift+D";
+      action = "file-manager";
+    }
+    {
       key = "Mod+Shift+Escape";
       action = "shortcuts-inhibit";
     }
