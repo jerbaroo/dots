@@ -1,3 +1,4 @@
+# Map desktop settings and keybindings to Umbriel.
 {
   config,
   lib,
@@ -12,7 +13,19 @@ in
   home.packages = [ pkgs.umbriel ];
   xdg.configFile."umbriel/config.toml".text = ''
     [general]
-    autostart = [${builtins.toJSON config.desktop.shell.start}, ${builtins.toJSON config.desktop.shell.setWallpaper}]
+    autostart = ${
+      builtins.toJSON (
+        [
+          config.desktop.shell.start
+          config.desktop.shell.setWallpaper
+        ]
+        ++ config.desktop.startup.allCommands
+      )
+    }
+
+    [appearance]
+    border_width = ${toString config.desktop.appearance.border.size}
+    corner_radius = ${toString config.desktop.appearance.windowRounding}
 
     [appearance.blur]
     enabled = ${builtins.toJSON config.desktop.appearance.blur.enabled}
@@ -29,13 +42,30 @@ in
     [keybinds]
     ${keybinds}
 
+    [layout]
+    gap = ${toString config.desktop.appearance.gap}
+
+    [layout.scrolling]
+    default_extent_fraction = ${toString config.desktop.windowManagement.defaultColumnWidth}
+
+    [[scratchpad]]
+    name = "main"
+    hide_when_empty = true
+    layout.mode = "dwindle"
+
     [[window_rule]]
     blur = ${builtins.toJSON config.desktop.appearance.blur.enabled}
+    default_floating_size = { width = ${toString config.desktop.windowManagement.float.size.default}, height = ${toString config.desktop.windowManagement.float.size.default} }
 
     [[window_rule]]
     match.app_id = "^(com[.]mitchellh[.]ghostty|kitty)$"
     blur = ${builtins.toJSON config.desktop.appearance.blur.enabled}
     blur_ignore_alpha = 0.01
+
+    [[window_rule]]
+    match.app_id = "^[Ss]potify$"
+    default_scratchpad = "main"
+    default_focused = true
 
     [[layer_rule]]
     match.namespace = "^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"

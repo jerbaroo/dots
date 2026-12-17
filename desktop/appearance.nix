@@ -1,3 +1,4 @@
+# Define shared desktop appearance preferences.
 { config, lib, ... }:
 {
   options.desktop.appearance = {
@@ -30,10 +31,20 @@
       description = "Default corner radius for windows and the desktop shell in pixels.";
       type = lib.types.ints.unsigned;
     };
+    shellPadding = lib.mkOption {
+      default = 10;
+      description = "Padding around desktop shell elements in pixels.";
+      type = lib.types.ints.unsigned;
+    };
     shellRounding = lib.mkOption {
       default = config.desktop.appearance.rounding;
       defaultText = lib.literalExpression "config.desktop.appearance.rounding";
       description = "Corner radius for the desktop shell in pixels.";
+      type = lib.types.ints.unsigned;
+    };
+    shellSpacing = lib.mkOption {
+      default = 10;
+      description = "Spacing between desktop shell elements in pixels.";
       type = lib.types.ints.unsigned;
     };
     windowRounding = lib.mkOption {

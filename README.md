@@ -2,10 +2,12 @@
 
 ## Organization
 
-- `desktop/`: application-agnostic desktop configuration. In here you will find
-  high-level options like fonts and window gap size, without mention of specific
-  apps. These are the kind of things you would expect to see in a settings app.
+- `desktop/`: general desktop configuration. In here you will find high-level
+  options like fonts and window gap size, agnostic of specific apps, the kinds
+  of things you would expect to see in a settings app. A few app-specific
+  options are included, such as a firefox theme, and noctalia + umbriel.
   - TODO organize the files into groups as they would be in a settings app.
+  - TODO include foyer as an option, which should provide the settings app.
 - `user/`: My Home-Manager configuration. Options from `desktop/` are piped into
   application-specific settings, along with further application configuration.
 - `system/`: NixOS configuration. This imports the Home Manager configuration

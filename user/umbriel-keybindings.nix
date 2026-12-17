@@ -1,3 +1,4 @@
+# Translate desktop shortcuts into Umbriel keybinds.
 {
   config,
   lib,
@@ -23,7 +24,7 @@ let
     "media-next" = shell.mediaNext;
     "media-previous" = shell.mediaPrevious;
     "media-toggle" = shell.mediaToggle;
-    "music-player" = lib.getExe pkgs.spotify;
+    "music-player" = shell.music;
     "notifications" = shell.notifications;
     "password-manager" = lib.getExe pkgs.proton-pass;
     "screenshot" = shell.screenshot;
@@ -63,10 +64,10 @@ let
     "maximize-to-edges" = "window-toggle-maximize-to-edges";
     "overview" = "overview-toggle";
     "pin" = "window-toggle-pinned";
-    "scratchpad-move" = "window-move-to-scratchpad";
-    "scratchpad-next" = "scratchpad-focus-next";
-    "scratchpad-restore" = "window-restore-from-scratchpad";
-    "scratchpad-toggle" = "scratchpad-toggle";
+    "scratchpad-move" = "window-move-to-scratchpad main";
+    "scratchpad-next" = "scratchpad-focus-next main";
+    "scratchpad-restore" = "window-restore-from-scratchpad main";
+    "scratchpad-toggle" = "scratchpad-toggle main";
     "session-quit" = "session-quit";
     "shortcuts-inhibit" = "shortcuts-inhibit-toggle";
     "tab-next" = "column-focus-tab-next";
@@ -114,7 +115,9 @@ let
   ];
   bindingAction =
     binding:
-    if binding.action ? workspace then
+    if binding.action.type == "width-set" then
+      "window-set-primary-extent ${toString binding.action.fraction}"
+    else if binding.action ? workspace then
       {
         "workspace-switch" = "workspace-switch";
         "workspace-move-window" = "window-move-to-workspace";

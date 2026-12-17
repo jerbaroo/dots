@@ -1,9 +1,6 @@
+# Define semantic desktop keybinding action types.
 { lib }:
 let
-  workspaceActions = [
-    "workspace-move-window"
-    "workspace-switch"
-  ];
   actions = [
     "audio-mute"
     "audio-settings"
@@ -81,6 +78,22 @@ let
     "workspace-move-to-output-right"
     "workspace-move-to-output-up"
   ];
+  fractionAction = lib.types.addCheck (lib.types.submodule {
+    options = {
+      fraction = lib.mkOption {
+        description = "Fraction of the focused area's primary extent.";
+        type = lib.types.addCheck lib.types.float (value: value >= 0.1 && value <= 4.0);
+      };
+      type = lib.mkOption {
+        description = "Set the focused area's primary extent.";
+        type = lib.types.enum [ "width-set" ];
+      };
+    };
+  }) (value: (value.type or null) == "width-set");
+  workspaceActions = [
+    "workspace-move-window"
+    "workspace-switch"
+  ];
 in
 lib.types.either
   (lib.types.addCheck (lib.types.submodule {
@@ -90,7 +103,7 @@ lib.types.either
     };
   }) (value: builtins.elem (value.type or null) actions))
   (
-    lib.types.addCheck (lib.types.submodule {
+    lib.types.either (lib.types.addCheck (lib.types.submodule {
       options = {
         type = lib.mkOption {
           description = "Semantic workspace operation.";
@@ -101,5 +114,5 @@ lib.types.either
           type = lib.types.ints.positive;
         };
       };
-    }) (value: builtins.elem (value.type or null) workspaceActions)
+    }) (value: builtins.elem (value.type or null) workspaceActions)) fractionAction
   )

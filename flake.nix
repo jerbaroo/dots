@@ -20,7 +20,6 @@
     };
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixpkgs_latest.url = "github:NixOS/nixpkgs/nixos-unstable";
-    spicetify.url = "github:Gerg-L/spicetify-nix";
   };
   outputs =
     inputs:
@@ -42,7 +41,6 @@
         luciole = inputs.luciole;
         noctalia = inputs.noctalia;
         pkgs_latest = mkPkgs inputs.nixpkgs_latest allowUnfreePredicate;
-        spicetify = inputs.spicetify;
         stateVersion = "26.11";
         system = "x86_64-linux";
       };

@@ -1,3 +1,4 @@
+# Define application-independent desktop shortcuts.
 { lib, ... }:
 let
   # Actions describe desktop intent; compositors translate them to native actions.
@@ -48,8 +49,20 @@ let
       action = "window-close";
     }
     {
-      key = "Mod+Escape";
+      key = "Mod+Delete";
+      action = "lock";
+    }
+    {
+      key = "Mod+Shift+Delete";
       action = "session-quit";
+    }
+    {
+      key = "Mod+S";
+      action = "screenshot";
+    }
+    {
+      key = "Mod+B";
+      action = "browser";
     }
     {
       key = "Mod+Shift+Escape";
@@ -89,8 +102,12 @@ let
       action = "focus-right";
     }
     {
-      key = "Mod+F1";
+      key = "Mod+N";
       action = "focus-next";
+    }
+    {
+      key = "Mod+Shift+H";
+      action = "column-move-left";
     }
     {
       key = "Mod+Shift+Left";
@@ -103,6 +120,10 @@ let
     {
       key = "Mod+Shift+Up";
       action = "window-move-up";
+    }
+    {
+      key = "Mod+Shift+L";
+      action = "column-move-right";
     }
     {
       key = "Mod+Shift+Right";
@@ -134,12 +155,20 @@ let
       action = "fullscreen";
     }
     {
-      key = "Mod+Ctrl+F";
+      key = "Mod+Shift+F";
       action = "maximize";
     }
     {
+      key = "Mod+C";
+      action = "column-center";
+    }
+    {
+      key = "Mod+Shift+C";
+      action = "window-center";
+    }
+    {
       key = "Mod+M";
-      action = "maximize-to-edges";
+      action = "music-player";
     }
     {
       key = "Mod+R";
@@ -148,6 +177,76 @@ let
     {
       key = "Mod+Shift+R";
       action = "width-cycle-back";
+    }
+    {
+      key = "Mod+Alt+1";
+      action = {
+        type = "width-set";
+        fraction = 0.1;
+      };
+    }
+    {
+      key = "Mod+Alt+2";
+      action = {
+        type = "width-set";
+        fraction = 0.25;
+      };
+    }
+    {
+      key = "Mod+Alt+3";
+      action = {
+        type = "width-set";
+        fraction = 0.33;
+      };
+    }
+    {
+      key = "Mod+Alt+4";
+      action = {
+        type = "width-set";
+        fraction = 0.4;
+      };
+    }
+    {
+      key = "Mod+Alt+5";
+      action = {
+        type = "width-set";
+        fraction = 0.5;
+      };
+    }
+    {
+      key = "Mod+Alt+6";
+      action = {
+        type = "width-set";
+        fraction = 0.66;
+      };
+    }
+    {
+      key = "Mod+Alt+7";
+      action = {
+        type = "width-set";
+        fraction = 0.7;
+      };
+    }
+    {
+      key = "Mod+Alt+8";
+      action = {
+        type = "width-set";
+        fraction = 0.8;
+      };
+    }
+    {
+      key = "Mod+Alt+9";
+      action = {
+        type = "width-set";
+        fraction = 0.9;
+      };
+    }
+    {
+      key = "Mod+Alt+0";
+      action = {
+        type = "width-set";
+        fraction = 1.0;
+      };
     }
     {
       key = "Mod+Minus";
@@ -221,7 +320,7 @@ in
     default =
       map (binding: {
         inherit (binding) key;
-        action.type = binding.action;
+        action = if builtins.isAttrs binding.action then binding.action else { type = binding.action; };
       }) bindings
       ++ lib.concatMap (n: [
         {

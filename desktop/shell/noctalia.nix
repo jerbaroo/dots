@@ -1,3 +1,4 @@
+# Configure the Noctalia desktop shell.
 {
   config,
   lib,
@@ -64,7 +65,7 @@ in
           background_opacity = 0.0;
           capsule = true;
           capsule_opacity = 0.85;
-          capsule_padding = 10;
+          capsule_padding = config.desktop.appearance.shellPadding;
           center = [ ];
           end = [
             "tray"
@@ -84,8 +85,10 @@ in
           margin_ends = 0;
           # Looks weird on full-width bar.
           radius = 0;
+          # Fixes issue with bar overlapping windows.
+          shadow = false;
           start = [ "workspaces" ];
-          widget_spacing = 10;
+          widget_spacing = config.desktop.appearance.shellSpacing;
         };
         brightness.enable_ddcutil = true;
         control_center = {

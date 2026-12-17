@@ -1,3 +1,4 @@
+# Install general user applications.
 { pkgs, ... }:
 let
   ghcidPoll = pkgs.writeShellScriptBin "ghcid" ''
@@ -28,6 +29,7 @@ in
     python3Packages.black # Python formatter.
     shellcheck # Shell script analyser.
     shfmt # Shell parser and formatter.
+    spotify # Music player.
     unzip # Unzip zip files.
     watchexec # exec on file-change.
     wev # Wayland event viewer.

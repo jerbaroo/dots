@@ -1,3 +1,4 @@
+# Define desktop shell commands independently of their implementation.
 { lib, ... }:
 let
   descriptions = {
@@ -9,6 +10,7 @@ let
     mediaNext = "Play the next media track.";
     mediaPrevious = "Play the previous media track.";
     mediaToggle = "Toggle media playback.";
+    music = "Open the music player.";
     notifications = "Toggle the notifications panel.";
     reload = "Reload the desktop shell.";
     screenshot = "Capture a screen region.";

@@ -3,16 +3,14 @@
   config,
   lib,
   pkgs,
-  spicetify,
   stateVersion,
-  system,
   themeName,
   ...
 }:
 {
   # Set Home Manager options using module parameters.
   desktop = {
-    spicetify.packages = spicetify.legacyPackages.${system};
+    shell.music = lib.getExe pkgs.spotify;
     # Theme options taken as parameters because, either they are shared with
     # NixOS, or they come from "inputs".
     theme = {
@@ -26,9 +24,6 @@
     username = "${config.desktop.username}";
   };
   imports = [
-    # 3rd-party Home Manager modules.
-    spicetify.homeManagerModules.default
-
     # Define common Home Manager options.
     ../desktop
 
@@ -52,7 +47,6 @@
     ./neovim.nix
     ./packages.nix
     ./qt.nix
-    ./spicetify
     ./starship.nix
     ./swaync.nix
     ./portal.nix
