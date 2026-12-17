@@ -1,3 +1,4 @@
+# Configure personal Home Manager modules.
 {
   accent,
   config,
@@ -43,6 +44,7 @@
     ./kitty
     ./lock
     ./luciole.nix
+    ./noctalia.nix
     ./openrgb
     ./neovim.nix
     ./packages.nix
