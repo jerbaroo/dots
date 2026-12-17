@@ -60,6 +60,9 @@ in
     [layout.scrolling]
     default_extent_fraction = ${toString config.desktop.windowManagement.defaultColumnWidth}
 
+    [output.DP-1]
+    hdr = "auto"
+
     [[scratchpad]]
     name = "main"
     hide_when_empty = true
