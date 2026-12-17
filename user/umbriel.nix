@@ -11,6 +11,18 @@ let
 in
 {
   home.packages = [ pkgs.umbriel ];
+  # Expose Umbriel's packaged units where Ubuntu's user systemd finds them.
+  xdg.configFile."systemd/user/umbriel-session.target" = lib.mkIf config.desktop.genericLinux.enable {
+    source = "${pkgs.umbriel}/share/systemd/user/umbriel-session.target";
+  };
+  xdg.configFile."systemd/user/umbriel-shutdown.target" =
+    lib.mkIf config.desktop.genericLinux.enable
+      {
+        source = "${pkgs.umbriel}/share/systemd/user/umbriel-shutdown.target";
+      };
+  xdg.configFile."systemd/user/umbriel.service" = lib.mkIf config.desktop.genericLinux.enable {
+    source = "${pkgs.umbriel}/share/systemd/user/umbriel.service";
+  };
   xdg.configFile."umbriel/config.toml".text = ''
     [general]
     autostart = ${
