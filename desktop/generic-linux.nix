@@ -1,6 +1,5 @@
 { lib, ... }:
 {
-  # This indirection ensures we require the options used in config.nix.
   options.desktop.genericLinux = {
     enable = lib.mkOption {
       type = lib.types.bool;

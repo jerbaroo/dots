@@ -1,10 +1,18 @@
 {
   imports = [
-    ./animation.nix
     ./appearance.nix
-    ./fonts.nix
+    ./audio.nix
+    ./bluetooth.nix
+    ./browser.nix
+    ./cli
+    ./font
+    ./generic-linux.nix
+    ./identity.nix
     ./idle.nix
+    ./keybinding
     ./lock.nix
+    ./shell
+    ./startup.nix
     ./theme.nix
     ./wallpaper.nix
     ./window-management.nix

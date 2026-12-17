@@ -1,15 +1,8 @@
-{
-  lib,
-  pkgs,
-  ...
-}:
-let
-  package = pkgs.blueman;
-in
+{ lib, pkgs, ... }:
 {
   options.desktop.bluetooth = {
     guiCmd = lib.mkOption {
-      default = lib.getExe' package "blueman-manager";
+      default = lib.getExe' pkgs.blueman "blueman-manager";
       description = "Command to start the bluetooth GUI.";
       readOnly = true;
       type = lib.types.str;

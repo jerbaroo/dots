@@ -38,7 +38,7 @@
       sharedArgs = allowUnfreePredicate: {
         accent = "yellow";
         doomModule = inputs.nix-doom-emacs-unstraightened.homeModule;
-        flavor = "gilded";
+        themeName = "gilded";
         luciole = inputs.luciole;
         noctalia = inputs.noctalia;
         pkgs_latest = mkPkgs inputs.nixpkgs_latest allowUnfreePredicate;
@@ -62,7 +62,7 @@
             specialArgs = {
               inherit (sharedArgs nixosConfig.allowUnfreePredicate)
                 accent
-                flavor
+                themeName
                 stateVersion
                 ;
             }

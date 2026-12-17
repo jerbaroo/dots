@@ -31,7 +31,7 @@ in
     enable = true;
     enableGitIntegration = true;
     options = {
-      dark = config.desktop.theme.flavor != "latte";
+      dark = config.desktop.theme.name != "catpuccin-latte";
       file-decoration-style = "${colour "blue"} ul";
       file-style = "${colour "blue"} bold";
       hunk-header-decoration-style = "${colour "surface2"} box";
@@ -39,7 +39,7 @@ in
       hunk-header-line-number-style = colour "peach";
       hunk-header-style = "file line-number ${colour "text"}";
       keep-plus-minus-markers = true;
-      light = config.desktop.theme.flavor == "latte";
+      light = config.desktop.theme.name == "catpuccin-latte";
       line-numbers = true;
       line-numbers-left-style = colour "overlay0";
       line-numbers-minus-style = colour "red";

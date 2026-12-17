@@ -4,8 +4,8 @@
   ...
 }:
 let
-  palettes = import ./palettes;
-  paletteType = import ./types/palette.nix { inherit lib; };
+  palettes = import ./palette;
+  paletteType = import ./palette/types.nix { inherit lib; };
   # OLED background overrides.
   oledOverrides = {
     base = {
@@ -24,7 +24,7 @@ in
     accent = lib.mkOption {
       type = lib.types.str;
     };
-    flavor = lib.mkOption {
+    name = lib.mkOption {
       description = "Desktop color palette.";
       type = lib.types.enum (builtins.attrNames palettes);
     };
@@ -36,7 +36,7 @@ in
     palette = lib.mkOption {
       default =
         let
-          upstream = palettes.${config.desktop.theme.flavor};
+          upstream = palettes.${config.desktop.theme.name};
         in
         if config.desktop.theme.oled then
           upstream // lib.mapAttrs (name: override: upstream.${name} // override) oledOverrides

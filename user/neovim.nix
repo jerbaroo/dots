@@ -9,7 +9,7 @@
     defaultEditor = false;
     enable = true;
     initLua = ''
-      vim.o.background = '${if config.desktop.theme.flavor == "latte" then "light" else "dark"}'
+      vim.o.background = '${if config.desktop.theme.name == "catpuccin-latte" then "light" else "dark"}'
       vim.o.termguicolors = true
       local palette = {
         ${lib.concatStringsSep "\n        " (

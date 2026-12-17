@@ -9,16 +9,16 @@ let
   desktop = config.home-manager.users.${username}.desktop;
   font = desktop.font.system;
   palette = desktop.theme.palette;
-  wallpaper = ../user/wallpapers + "/${desktop.wallpaperName}";
+  wallpaper = ../desktop/wallpapers + "/${desktop.wallpaperName}";
 in
 {
   fonts.packages = [ font.package ];
-  programs.niri.enable = true;
+  programs.umbriel.enable = true;
   services.desktopManager.gnome.enable = true;
   # Log in automatically at boot; keep the greeter available after logout.
   services.greetd.settings.initial_session = {
     user = username;
-    command = "${config.programs.niri.package}/bin/niri-session";
+    command = "${config.programs.umbriel.package}/bin/start-umbriel";
   };
   # Clear old boot text before login so the compositor handoff exposes a clean VT.
   systemd.services.greetd.serviceConfig = {
@@ -69,7 +69,7 @@ in
       cursor.size = cursor.size;
       # Avoid automatic fractional scaling on the native 5120x2160 display.
       output.scales = "DP-1:1";
-      session.default = "niri";
+      session.default = "umbriel";
       user.default = username;
     };
   };

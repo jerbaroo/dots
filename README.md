@@ -2,9 +2,16 @@
 
 ## Organization
 
-- `desktop/`: window-manager-agnostic options and defaults.
-- `user/`: Home-Manager configuration.
-- `system/`: NixOS configuration.
+- `desktop/`: application-agnostic desktop configuration. In here you will find
+  high-level options like fonts and window gap size, without mention of specific
+  apps. These are the kind of things you would expect to see in a settings app.
+  - TODO organize the files into groups as they would be in a settings app.
+- `user/`: My Home-Manager configuration. Options from `desktop/` are piped into
+  application-specific settings, along with further application configuration.
+- `system/`: NixOS configuration. This imports the Home Manager configuration
+  from `user/`, along with further system-level configuration.
+- `hm-configs.nix`, machine-specific Home Manager configurations.
+- `nixos-configs.nix`, NixOS configurations.
 
 ## Install
 
@@ -21,17 +28,19 @@
 - Install this home-manager config:
   - `git clone https://github.com/jerbaroo/dots && cd dots`
   - `home-manager switch --flake .#jeremy-barisch-rooney@ubuntu`
-- Add a Niri desktop entry: `/usr/share/wayland-sessions/niri.desktop`
+- Add an Umbriel desktop entry: `/usr/share/wayland-sessions/umbriel.desktop`
     ``` ini
     [Desktop Entry]
-    Name=Niri
-    Exec=/home/jeremy-barisch-rooney/.nix-profile/bin/niri-session
+    Name=Umbriel
+    Exec=/home/jeremy-barisch-rooney/.nix-profile/bin/start-umbriel
     Type=Application
     ```
 
-You can also start Niri with `niri-session` from a TTY.
+You can also start Umbriel with `start-umbriel` from a TTY.
 
-## Pre-commit
+## Development
+
+### Pre-commit
 ``` bash
 pre-commit install # Only once.
 pre-commit run --all-files

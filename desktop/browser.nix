@@ -3,7 +3,7 @@
   options.desktop.browser = {
     cmd = lib.mkOption {
       default = "${config.programs.firefox.finalPackage}/bin/firefox";
-      description = "Command to open a browser";
+      description = "Command to open a browser.";
       type = lib.types.str;
     };
     firefox.theme = lib.mkOption {

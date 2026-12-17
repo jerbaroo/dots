@@ -17,7 +17,7 @@ let
     colourLineNumberCurrent = config.desktop.theme.palette.peach.hex;
   };
   desktopTheme = pkgs.replaceVars ./desktop-theme.el {
-    backgroundMode = if config.desktop.theme.flavor == "latte" then "light" else "dark";
+    backgroundMode = if config.desktop.theme.name == "catpuccin-latte" then "light" else "dark";
     errorColor = config.desktop.theme.palette.red.hex;
     noteColor = config.desktop.theme.palette.blue.hex;
     palette = lib.concatStringsSep "\n    " (

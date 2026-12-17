@@ -1,12 +1,12 @@
 {
   accent,
   config,
-  flavor,
   lib,
   pkgs,
   spicetify,
   stateVersion,
   system,
+  themeName,
   ...
 }:
 {
@@ -15,7 +15,10 @@
     spicetify.packages = spicetify.legacyPackages.${system};
     # Theme options taken as parameters because, either they are shared with
     # NixOS, or they come from "inputs".
-    theme = { inherit accent flavor; };
+    theme = {
+      inherit accent;
+      name = themeName;
+    };
   };
   home = {
     homeDirectory = "/home/${config.desktop.username}";
@@ -28,19 +31,15 @@
 
     # Define common Home Manager options.
     ../desktop
-    ./options.nix
 
     # Personal Home Manager modules.
     ./agents.nix
-    ./audio
     ./btop
-    ./bluetooth
     ./browser
     ./direnv.nix
     ./emacs/emacs.nix
     ./eza.nix
     ./fish
-    ./fonts
     ./genericLinux
     ./ghostty
     ./ghdashboard
@@ -50,21 +49,16 @@
     ./lock
     ./luciole.nix
     ./openrgb
-    ./os-cli
     ./neovim.nix
-    ./niri.nix
     ./packages.nix
     ./qt.nix
-    ./noctalia.nix
     ./spicetify
     ./starship.nix
-    ./startup.nix
     ./swaync.nix
     ./portal.nix
     ./theme
     ./tmux
-    ./wallpaper.nix
-    ./wlogout.nix
+    ./umbriel.nix
   ];
   programs.home-manager.enable = true;
   xdg.configFile."mpv/mpv.conf".text = ''
