@@ -1,5 +1,5 @@
 ;; Physical keys to intercept.
-(defsrc a s d f j k l ;)
+(defsrc a s d f j k l ; caps)
 
 ;; Timing variables in milliseconds.
 (defvar
@@ -21,5 +21,5 @@
 )
 
 (deflayer base
-  @a @s @d @f @j @k @l @;
+  @a @s @d @f @j @k @l @; esc
 )
