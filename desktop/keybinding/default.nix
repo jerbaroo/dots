@@ -35,13 +35,12 @@ let
       key = "XF86AudioPrev";
       action = "media-previous";
     }
-
     {
       key = "Mod+Return";
       action = "terminal";
     }
     {
-      key = "Mod";
+      key = "Mod+Slash";
       action = "launcher";
     }
     {
@@ -59,10 +58,6 @@ let
     {
       key = "Mod+S";
       action = "screenshot";
-    }
-    {
-      key = "Mod+B";
-      action = "browser";
     }
     {
       key = "Mod+D";
@@ -145,7 +140,6 @@ let
       key = "Mod+WheelDown";
       action = "focus-right";
     }
-
     {
       key = "Mod+T";
       action = "floating";
@@ -290,21 +284,12 @@ let
     }
     {
       key = "Mod+W";
-      action = "tabs";
-    }
-    {
-      key = "Mod+Alt+Right";
-      action = "tab-next";
-    }
-    {
-      key = "Mod+Alt+Left";
-      action = "tab-previous";
+      action = "browser";
     }
     {
       key = "Mod+O";
       action = "overview";
     }
-
     {
       key = "Mod+Shift+Space";
       action = "scratchpad-move";
